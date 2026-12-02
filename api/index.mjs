@@ -2,6 +2,7 @@ import app from '../worker/index.js';
 import { BlobBucket } from '../lib/blob-bucket.mjs';
 import { isOwner, ownerChallenge } from '../lib/owner-auth.mjs';
 import { handleUpload } from '@vercel/blob/client';
+import { MAX_FILE_MB, MAX_PREVIEW_MB } from '../lib/achievement-meta.mjs';
 
 export function createHandler({ bucket = new BlobBucket(), env = process.env } = {}) {
   return async function fetch(request) {
@@ -18,7 +19,7 @@ export function createHandler({ bucket = new BlobBucket(), env = process.env } =
           onBeforeGenerateToken: async pathname => {
             if (!owner || !/^uploads\/[a-f0-9-]{36}\/(file|preview)$/.test(pathname)) throw new Error('Invalid upload destination.');
             return { allowedContentTypes: pathname.endsWith('/preview') ? ['image/jpeg', 'image/png', 'image/webp'] : ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'],
-              maximumSizeInBytes: (pathname.endsWith('/preview') ? 2 : 10) * 1024 * 1024,
+              maximumSizeInBytes: (pathname.endsWith('/preview') ? MAX_PREVIEW_MB : MAX_FILE_MB) * 1024 * 1024,
               addRandomSuffix: false, allowOverwrite: false, validUntil: Date.now() + 10 * 60 * 1000,
               ttlDays: 1 };
           }

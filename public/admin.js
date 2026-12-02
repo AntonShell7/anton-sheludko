@@ -1,4 +1,5 @@
 import { upload } from '@vercel/blob/client';
+import { MAX_FILE_MB, MAX_PREVIEW_MB, LANGUAGE_LABELS } from '../lib/achievement-meta.mjs';
 
 const form = document.querySelector("#achievement-form");
 const list = document.querySelector("#achievement-list");
@@ -33,6 +34,7 @@ function resetEditor() {
 function edit(record) {
   resetEditor();
   for (const name of ["id", "updatedAt", "title", "year", "category", "organizer", "description", "proofUrl"]) field(name).value = record[name] ?? "";
+  field("language").value = record.language || "en";
   field("published").checked = record.published;
   document.querySelector("#editor-title").textContent = "Edit achievement";
   document.querySelector("#cancel-edit").hidden = false;
@@ -55,7 +57,7 @@ function renderCollection() {
   for (const record of achievements) {
     const article = element("article", "achievement-item");
     const meta = element("div", "item-meta");
-    meta.append(element("span", "", record.year + " · " + record.category), element("span", "item-status" + (record.published ? "" : " draft"), record.published ? "Published" : "Draft"));
+    meta.append(element("span", "", record.year + " · " + record.category + " · " + LANGUAGE_LABELS[record.language || 'en']), element("span", "item-status" + (record.published ? "" : " draft"), record.published ? "Published" : "Draft"));
     article.append(meta, element("h3", "", record.title));
     if (record.organizer) article.append(element("p", "item-description", record.organizer));
     if (record.description) article.append(element("p", "item-description", record.description));
@@ -102,7 +104,7 @@ form.addEventListener("submit", async event => {
   finally { saveButton.disabled = false; }
 });
 document.querySelector("#cancel-edit").addEventListener("click", resetEditor);
-for (const [name, limit] of [["file", 10], ["preview", 2]]) {
+for (const [name, limit] of [["file", MAX_FILE_MB], ["preview", MAX_PREVIEW_MB]]) {
   field(name).addEventListener("change", () => {
     const file = field(name).files[0];
     const tooLarge = file?.size > limit * 1024 * 1024;

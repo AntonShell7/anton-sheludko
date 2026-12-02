@@ -26,7 +26,7 @@ My personal website brings together the projects I build, the things I’m learn
 - **Eaglish** — the English-learning platform I built, from a personal learning problem to a working product.
 - **Life on the ice** — a chronological hockey journey through HC Polyus, HC Admiral, and ITMO University’s Kronverkskie Barsy.
 - **Photo journal** — personal moments and the words that keep me moving forward.
-- **Awards & certificates** — programming, data analysis, chess, and hockey, with full document previews and original downloads.
+- **Awards & certificates** — four collections presented as stacks of documents: Olympiads, Hockey Awards, Programming, and Other Awards. English versions appear first, with Russian and Chinese originals in a separate tab, full document previews, and original downloads.
 - **Contact** — email, GitHub, Instagram, and LinkedIn.
 
 ## Design & functionality
@@ -70,7 +70,7 @@ Local development uses a separate disk-backed collection in `work/local-data`; i
 public/              Pages, styles, scripts, photographs, fonts, and icons
 api/index.mjs        Vercel entry point and upload authorization
 worker/index.js      Portfolio routes, award rendering, and document validation
-lib/                 Private Blob adapter and owner authentication
+lib/                 Award collections, private Blob adapter, and owner authentication
 scripts/             Build, local development, validation, and migration tools
 tests/               Access control, document lifecycle, and upload checks
 vercel.json          Hosting configuration
@@ -88,7 +88,7 @@ Configure these server-side environment variables in Vercel:
 | `PORTFOLIO_ADMIN_EMAIL` | Owner login |
 | `PORTFOLIO_ADMIN_KEY_SHA256` | SHA-256 digest of a randomly generated owner access key |
 
-The owner signs in at `/admin` over HTTPS. Writes require owner authentication and a same-origin request. Uploads are limited to **10 MB** for original documents and **2 MB** for previews; the server validates file contents before saving. Temporary uploads expire automatically.
+The owner signs in at `/admin` over HTTPS. Writes require owner authentication and a same-origin request. Uploads are limited to **40 MB** for original documents and **2 MB** for previews; the server validates file contents before saving. Temporary uploads expire automatically.
 
 Credentials, production document backups, and generated builds are excluded from this repository. Award records and uploaded certificates are stored separately from the source code.
 

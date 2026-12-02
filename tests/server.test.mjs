@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import worker from "../worker/index.js";
 import { LocalBucket } from "../scripts/local-bucket.mjs";
+import { MAX_FILE_MB } from '../lib/achievement-meta.mjs';
 
 const origin = "https://portfolio.example.test";
 const admin = { "x-test-owner": "yes" };
@@ -98,7 +99,7 @@ test("invalid fields, active URLs, HTML disguised as a certificate, and oversize
   assert.equal((await write(env, api, "POST", form({ category: "Invented category" }))).status, 400);
   const disguised = new File(["<html><script>alert(1)</script></html>"], "award.pdf", { type: "application/pdf" });
   assert.equal((await write(env, api, "POST", form({}, disguised))).status, 415);
-  const oversized = new File([new Uint8Array(10 * 1024 * 1024 + 1)], "large.pdf", { type: "application/pdf" });
+  const oversized = new File([new Uint8Array(MAX_FILE_MB * 1024 * 1024 + 1)], "large.pdf", { type: "application/pdf" });
   assert.equal((await write(env, api, "POST", form({}, oversized))).status, 413);
   assert.equal((await env.BUCKET.list()).objects.length, 0);
 });
@@ -169,4 +170,41 @@ test("HEAD checks return the same page status and headers without a body", async
   assert.match(result.headers.get("content-type"), /text\/html/);
   assert.equal(await result.text(), "");
   assert.equal((await call(env, "/admin", { method: "HEAD" })).status, 401);
+});
+
+test('collections prioritize English, preserve originals, and never expose private drafts', async t => {
+  const { env } = await setup(t);
+  const pdf = () => new File(['%PDF-1.4 document'], 'award.pdf', { type:'application/pdf' });
+  const en = (await (await write(env, api, 'POST', form({ title:'English hockey diploma', category:'Hockey', language:'en', published:'on' }, pdf()))).json()).achievement;
+  const ru = (await (await write(env, api, 'POST', form({ title:'Russian hockey diploma', category:'Hockey', language:'ru', published:'on' }, pdf()))).json()).achievement;
+  await write(env, api, 'POST', form({ title:'Private hockey document', category:'Hockey', language:'en' }, pdf()));
+  const page = await (await call(env, '/')).text();
+  assert.ok(page.includes('data-collection-toggle="hockey"'));
+  const english = page.slice(page.indexOf('id="awards-hockey-en"'), page.indexOf('id="awards-hockey-originals"'));
+  const originals = page.slice(page.indexOf('id="awards-hockey-originals"'));
+  assert.ok(english.includes(en.file.url) && !english.includes(ru.file.url));
+  assert.ok(originals.includes(ru.file.url));
+  assert.ok(!page.includes('Private hockey document'));
+  const records = (await (await call(env, '/api/achievements')).json()).achievements;
+  assert.equal(records.find(record => record.id === ru.id).language, 'ru');
+});
+
+test('language validation and older clients preserve an existing document language', async t => {
+  const { env } = await setup(t);
+  assert.equal((await write(env, api, 'POST', form({ language:'xx' }))).status, 400);
+  const first = (await (await write(env, api, 'POST', form({ category:'Programming', language:'ru' }))).json()).achievement;
+  const result = await write(env, api + '/' + first.id, 'PUT', form({ category:'Programming', updatedAt:first.updatedAt }));
+  assert.equal(result.status, 200);
+  assert.equal((await result.json()).achievement.language, 'ru');
+});
+
+test('legacy certificates are categorized without a destructive data migration', async t => {
+  const { env } = await setup(t);
+  const programming = (await (await write(env, api, 'POST', form({ title:'C++ Programming', category:'Certificate' }))).json()).achievement;
+  const hockey = (await (await write(env, api, 'POST', form({ title:'District Championship', description:'Ice hockey, under 12', category:'Award' }))).json()).achievement;
+  const chess = (await (await write(env, api, 'POST', form({ title:'School Chess Championship', category:'Competition' }))).json()).achievement;
+  assert.equal(programming.category, 'Programming');
+  assert.equal(hockey.category, 'Hockey');
+  assert.equal(chess.category, 'Other');
+  assert.equal(programming.language, 'en');
 });

@@ -1,11 +1,13 @@
 import { ASSETS } from "./assets.js";
+import { COLLECTIONS, LANGUAGE_LABELS, MAX_FILE_MB, MAX_PREVIEW_MB, achievementCategory, achievementLanguage } from '../lib/achievement-meta.mjs';
+import { renderAchievements } from '../lib/render-achievements.mjs';
 
 const RECORD_PREFIX = "achievements/records/";
 const FILE_PREFIX = "achievements/files/";
-const MAX_FILE_BYTES = 10 * 1024 * 1024;
-const MAX_PREVIEW_BYTES = 2 * 1024 * 1024;
+const MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
+const MAX_PREVIEW_BYTES = MAX_PREVIEW_MB * 1024 * 1024;
 const MAX_REQUEST_BYTES = MAX_FILE_BYTES + MAX_PREVIEW_BYTES + 64 * 1024;
-const CATEGORIES = new Set(["Award", "Olympiad", "Competition", "Certificate", "Other"]);
+const CATEGORIES = new Set([...COLLECTIONS.map(group => group.category), "Award", "Competition", "Certificate"]);
 
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -18,9 +20,6 @@ function response(body, status = 200, type = "application/json; charset=utf-8", 
   }});
 }
 function json(value, status = 200) { return response(JSON.stringify(value), status); }
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
 function isAdmin(request, env) {
   return env.OWNER_AUTHENTICATED === true;
 }
@@ -56,29 +55,15 @@ async function readRecords(env) {
 }
 function publicRecord(record) {
   const { id, title, year, category, organizer, description, proofUrl, published, createdAt, updatedAt } = record;
-  return { id, title, year, category, organizer, description, proofUrl, published, createdAt, updatedAt,
+  return { id, title, year, category: achievementCategory(record), language: achievementLanguage(record), organizer, description, proofUrl, published, createdAt, updatedAt,
     file: record.file ? { name: record.file.name, type: record.file.type, size: record.file.size, url: "/files/" + id } : null,
     preview: record.preview ? { name: record.preview.name, type: record.preview.type, size: record.preview.size, url: "/previews/" + id } : null
   };
 }
-function renderAchievements(records) {
-  // Keep the clearly labelled empty document collection from the page template.
-  if (!records.length) return null;
-  return '<ol class="certificate-grid award-grid" aria-label="Awards and certificates">' + records.map(record => {
-    const title = escapeHTML(record.title);
-    const previewUrl = record.preview ? `/previews/${record.id}` : record.file?.type.startsWith("image/") ? `/files/${record.id}` : "";
-    const previewAttributes = previewUrl ? ` data-certificate-preview="${previewUrl}" data-document-title="${title}"` : "";
-    const image = previewUrl ? `<img src="${previewUrl}" loading="lazy" decoding="async" alt="Preview of ${title}">` : '<span class="document-fallback">Certificate</span>';
-    const preview = record.file ? `<a class="award-preview" href="/files/${record.id}"${previewAttributes} aria-label="View ${title}">${image}<span class="award-preview-hint">View document</span></a>` : `<div class="award-preview">${image}</div>`;
-    const file = record.file ? `<a class="achievement-file" href="/files/${record.id}"${previewAttributes}>${previewUrl ? "View document" : "Download document"}<span class="sr-only">: ${title}</span></a>` : "";
-    const proof = record.proofUrl ? `<a class="achievement-file" href="${escapeHTML(record.proofUrl)}" target="_blank" rel="noopener noreferrer">Official source<span class="sr-only"> (opens in a new tab)</span></a>` : "";
-    return `<li class="award-card">${preview}<div class="award-copy"><p class="award-meta"><span>${escapeHTML(record.category)}</span><span>${record.year}</span></p><h3>${title}</h3>${record.organizer ? `<p class="award-organizer">${escapeHTML(record.organizer)}</p>` : ""}${record.description ? `<p class="achievement-description">${escapeHTML(record.description)}</p>` : ""}<div class="achievement-files">${file}${proof}</div></div></li>`;
-  }).join("") + "</ol>";
-}
 async function limitedForm(request) {
   const contentType = request.headers.get("content-type") || "";
   if (!contentType.startsWith("multipart/form-data;")) throw new HttpError(415, "Please use the achievement form.");
-  if (Number(request.headers.get("content-length")) > MAX_REQUEST_BYTES) throw new HttpError(413, "Choose a file smaller than 10 MB.");
+  if (Number(request.headers.get("content-length")) > MAX_REQUEST_BYTES) throw new HttpError(413, "Choose a file smaller than 40 MB.");
   if (!request.body) throw new HttpError(400, "The form is empty.");
   const reader = request.body.getReader();
   const chunks = [];
@@ -87,7 +72,7 @@ async function limitedForm(request) {
     const { done, value } = await reader.read();
     if (done) break;
     length += value.byteLength;
-    if (length > MAX_REQUEST_BYTES) { await reader.cancel(); throw new HttpError(413, "Choose a file smaller than 10 MB."); }
+    if (length > MAX_REQUEST_BYTES) { await reader.cancel(); throw new HttpError(413, "Choose a file smaller than 40 MB."); }
     chunks.push(value);
   }
   const bytes = new Uint8Array(length);
@@ -103,13 +88,15 @@ function textField(form, name, max, required = false) {
   if ((required && !text) || text.length > max) throw new HttpError(400, "Please check the " + name + " field.");
   return text;
 }
-function validateFields(form) {
+function validateFields(form, existing) {
   const title = textField(form, "title", 160, true);
   const rawYear = textField(form, "year", 4, true);
   const year = Number(rawYear);
   if (!/^\d{4}$/.test(rawYear) || year < 1900 || year > 2100) throw new HttpError(400, "Enter a valid four-digit year.");
   const category = textField(form, "category", 30, true);
   if (!CATEGORIES.has(category)) throw new HttpError(400, "Choose an achievement category.");
+  const language = textField(form, "language", 2) || achievementLanguage(existing || {});
+  if (!Object.hasOwn(LANGUAGE_LABELS, language)) throw new HttpError(400, "Choose a document language.");
   const organizer = textField(form, "organizer", 160);
   const description = textField(form, "description", 1500);
   let proofUrl = textField(form, "proofUrl", 1500);
@@ -120,10 +107,10 @@ function validateFields(form) {
       proofUrl = url.href;
     } catch { throw new HttpError(400, "The source link must start with https:// or http://."); }
   }
-  return { title, year, category, organizer, description, proofUrl, published: form.get("published") === "on" };
+  return { title, year, category, language, organizer, description, proofUrl, published: form.get("published") === "on" };
 }
 async function validateFile(file) {
-  if (file.size > MAX_FILE_BYTES) throw new HttpError(413, "Choose a file smaller than 10 MB.");
+  if (file.size > MAX_FILE_BYTES) throw new HttpError(413, "Choose a file smaller than 40 MB.");
   const bytes = new Uint8Array(await file.arrayBuffer());
   let type;
   let extension;
@@ -155,7 +142,7 @@ async function saveAchievement(request, env, id) {
     form.set(field, new File([bytes], textField(form, field + "UploadName", 200, true)));
     stagedKeys.push(key);
   }
-  const fields = validateFields(form);
+  const fields = validateFields(form, existing);
   if (existing && textField(form, "updatedAt", 50, true) !== existing.updatedAt) throw new HttpError(409, "This achievement changed in another tab. Reload it before saving.");
   const recordId = id || crypto.randomUUID();
   const now = new Date().toISOString();

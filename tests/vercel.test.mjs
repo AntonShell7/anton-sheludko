@@ -36,7 +36,7 @@ test('public page is anonymous; every owner route requires the secret and ignore
 test('large direct uploads become private documents, persist, publish and clean up', async t => {
   const { bucket, call } = await setup(t);
   const staging = 'uploads/' + randomUUID() + '/file';
-  const bytes = Buffer.alloc(6 * 1024 * 1024, 32); bytes.write('%PDF-1.4\n');
+  const bytes = Buffer.alloc(12 * 1024 * 1024, 32); bytes.write('%PDF-1.4\n');
   await bucket.put(staging, bytes);
   const form = new FormData();
   for (const [name, value] of Object.entries({ title: 'Private upload check', category: 'Certificate', year: '2026', fileUploadKey: staging, fileUploadName: 'large.pdf' })) form.set(name, value);
