@@ -26,12 +26,12 @@ My personal website brings together the projects I build, the things I’m learn
 - **Eaglish** — the English-learning platform I built, from a personal learning problem to a working product.
 - **Life on the ice** — a chronological hockey journey through HC Polyus, HC Admiral, and ITMO University’s Kronverkskie Barsy.
 - **Photo journal** — personal moments and the words that keep me moving forward.
-- **Awards & certificates** — four collections presented as stacks of documents: Olympiads, Hockey Awards, Programming, and Other Awards. English versions appear first, with Russian and Chinese originals in a separate tab, full document previews, and original downloads.
+- **Awards & certificates** — four animated document stacks: IT Awards, Olympiads, Hockey Awards, and Other Awards. Each opens a large scrolling gallery, with competition results first, English and original-language tabs, optional full-screen viewing, and original downloads.
 - **Contact** — email, GitHub, Instagram, and LinkedIn.
 
 ## Design & functionality
 
-A dark, minimal interface with Inter typography, handwritten accents, original photography, and my own signature. The layout adapts to mobile and desktop, with keyboard-accessible navigation, document dialogs, and reduced-motion support.
+A dark, minimal interface with Inter typography, handwritten accents, original photography, and my own signature. Gentle motion connects the document stacks, photographs, project, and contact links. The layout adapts to mobile and desktop, with keyboard-accessible navigation, document dialogs, and reduced-motion support.
 
 The separate owner admin supports creating, editing, publishing, and deleting achievements. Documents and previews live in private storage; only published entries are available to visitors. The gallery is rendered on the server, so its content is available before JavaScript loads.
 
