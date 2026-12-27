@@ -55,9 +55,12 @@
   <main>
     <section class="slide cover" aria-labelledby="cover-title">
       <div class="light" aria-hidden="true"><div class="wave"></div></div>
-      <h1 class="display" id="cover-title"><span class="sr-only">Anton Sheludko — </span>Portfolio<span class="period" aria-hidden="true"></span></h1>
+      <div class="cover-type">
+        <h1 class="display" id="cover-title"><span class="sr-only">Anton Sheludko — </span>Portfolio<span class="period" aria-hidden="true"></span></h1>
+        <a class="cover-name" href="#about">Anton Sheludko</a>
+      </div>
       <div class="byline">
-        <a href="#about">Anton Sheludko</a>
+        <span>Saint Petersburg</span>
         <a class="advance" href="#about" aria-label="Scroll to About Me"><span>Scroll</span><svg viewBox="0 0 22 24" aria-hidden="true"><path d="M11 1v21M3 14l8 8 8-8"/></svg></a>
         <span>© <span id="current-year">2026</span></span>
       </div>
@@ -93,8 +96,8 @@
         <div class="profile">
           <div data-rise>
             <h2 id="about-title">About Me</h2>
-            <p>I’m a student, programmer and hockey player. At 17, I moved from Vladivostok to Saint Petersburg on my own to study at Lyceum No. 179 and play for ITMO University’s hockey team.</p>
-            <p>Between practices, I solve competitive programming and maths problems, play chess and work on Eaglish, the app I built to learn English with my friends.</p>
+            <p>I’m a programmer and hockey player in my last year of school in Saint Petersburg. I grew up in Vladivostok, where I captained my first hockey team.</p>
+            <p>Between practices, I write code in Python and C++, play chess and solve maths olympiad problems. I also build tools to help my friends and me learn English.</p>
           </div>
           <div class="profile-columns" data-rise>
             <div>
@@ -148,107 +151,115 @@
         <nav class="chapters" aria-label="Chapters">
           <a data-rise href="#projects"><span>Projects</span><strong>01</strong></a>
           <a data-rise href="#hockey"><span>Hockey</span><strong>02</strong></a>
-          <a data-rise href="#recognition"><span>Awards</span><strong>03</strong></a>
+          <a data-rise href="#achievements"><span>Awards</span><strong>03</strong></a>
         </nav>
       </div>
     </section>
 
-    <section class="slide chapter" id="projects" aria-labelledby="projects-title">
-      <div class="orb light" aria-hidden="true"></div>
-      <h2 id="projects-title" class="display" data-rise><a href="#eaglish">Projects</a></h2>
-      <a class="down" href="#eaglish" aria-label="Explore Eaglish">↓</a>
-    </section>
-
-    <section class="slide project" id="eaglish" aria-labelledby="eaglish-title">
+    <section class="slide projects" id="projects" aria-labelledby="projects-title">
       <div class="sheet">
-        <div class="project-heading" data-rise>
-          <a class="eagle" href="https://eaglish.ru/" target="_blank" rel="noopener noreferrer" aria-label="Visit Eaglish">
-            <img src="/images/eaglish-mark.png" width="291" height="285" alt="">
-          </a>
-          <div>
-            <h2 id="eaglish-title">Eaglish</h2>
-            <p>I kept forgetting words I’d spent hours learning. For my school project, I studied how memory works and spent six months building an app around spaced repetition.</p>
-          </div>
-          <div class="links">
+        <h2 class="chapter-heading" id="projects-title" data-rise><span>01</span> Projects</h2>
+        <div class="work-pair">
+          <article id="eaglish" data-rise>
+            <div class="project-art" id="showcase">
+              <iframe title="Illustrated Eaglish vocabulary, review and reading session" loading="lazy" src="/eaglish-showcase.html" tabindex="-1"></iframe>
+            </div>
+            <div class="work-copy">
+              <h3>Eaglish</h3>
+              <p>I built a vocabulary app around spaced repetition. In six months, my English went from A2 to B2 by my own assessment.</p>
+              <div class="work-links">
+                <a href="https://eaglish.ru/" target="_blank" rel="noopener noreferrer">Visit Eaglish <span aria-hidden="true">↗</span></a>
+                <a href="#eaglish-details" data-project="eaglish-details">The story <span aria-hidden="true">+</span></a>
+              </div>
+            </div>
+          </article>
+          <article id="det" data-rise>
+            <div class="project-art">
+              <div class="test-preview">
+                <img loading="lazy" width="390" height="1016" src="/images/eaglish-det-writing.jpg" alt="Write About the Photo exercise in Eaglish DET">
+              </div>
+              <img class="owl" loading="lazy" src="/images/eaglish-det.webp" alt="The Eaglish DET mascot" width="540" height="540">
+            </div>
+            <div class="work-copy">
+              <h3>Eaglish DET</h3>
+              <p>My Duolingo English Test trainer covers 13 question types, with timed practice and feedback on writing and speaking.</p>
+              <div class="work-links">
+                <a href="https://det.eaglish.ru/" target="_blank" rel="noopener noreferrer">Try a lesson <span aria-hidden="true">↗</span></a>
+                <a href="#det-details" data-project="det-details">Inside the app <span aria-hidden="true">+</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="case-content" id="eaglish-details">
+          <h3 id="eaglish-case-title">Eaglish</h3>
+          <p>I kept forgetting words I’d just learnt. For my school project, I spent six months studying how memory works and building Eaglish from scratch.</p>
+          <img src="/images/eaglish-repetition.jpg" width="1280" height="720" loading="lazy" alt="My spaced repetition dashboard with a set of words ready for practice">
+          <p>Eaglish brings words back for review and puts them into stories. My friends and I use it to practise writing our own sentences, too.</p>
+          <p class="tech">React · TypeScript · Vite · Tailwind CSS · Supabase</p>
+          <div class="work-links">
             <a href="https://eaglish.ru/" target="_blank" rel="noopener noreferrer">Visit Eaglish <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/AntonShell7/eaglish" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/AntonShell7/eaglish" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="mosaic" aria-label="Eaglish study tools">
-          <div class="tile poster"><span>Vocabulary</span><strong>Find<br>your<br>stride.</strong></div>
-          <div class="tile desktop-shot"><img src="/images/eaglish-repetition.jpg" width="1280" height="720" loading="lazy" alt="Vocabulary review dashboard in Eaglish"></div>
-          <div class="tile lesson"><span>Word of the day</span><strong>stride</strong><small>/straɪd/ &nbsp; noun</small><p>A long step.</p></div>
-          <div class="tile listen"><span>Listening</span><svg viewBox="0 0 170 100" aria-hidden="true"><path d="M5 46v8m10-18v27m10-42v57m10-46v35m10-26v17m10-43v70m10-62v54m10-38v22m10-51v80m10-86v92m10-63v34m10-24v16m10-33v48m10-45v42m10-32v22m10-16v11m10-9v7"/></svg><strong>Listen again</strong></div>
-          <div class="tile review"><span>Smart review</span><strong>7<small> days</small></strong></div>
-          <div class="tile mascot"><img src="/images/eaglish-det-home.jpg" alt="Eaglish DET home page" loading="lazy" width="1280" height="720"></div>
-          <div class="tile test"><span>Eaglish DET</span><strong>13</strong><p>question types</p></div>
-          <div class="tile headphones"><img src="/images/eaglish-det-listening.jpg" alt="Listen and Type practice" loading="lazy" width="1280" height="720"></div>
-          <div class="tile skills-poster"><span>Test practice</span><strong>Read.<br>Write.<br>Speak.<br>Listen.</strong></div>
-          <div class="tile mobile-shot"><img src="/images/eaglish-det-writing.jpg" alt="Write About the Photo exercise on mobile" loading="lazy" width="390" height="1016"></div>
-        </div>
-        <div class="project-foot" data-rise>
-          <p>My friends and I still use Eaglish. In six months, I went from A2 to B2 in English by my own assessment.</p>
-          <p>React · TypeScript · Vite · Tailwind CSS · Supabase</p>
+        <div class="case-content" id="det-details">
+          <h3 id="det-case-title">Eaglish DET</h3>
+          <p>I built Eaglish DET to practise one part of the test at a time. Students can read the instructions in English or Russian and get feedback after each timed exercise.</p>
+          <img src="/images/eaglish-det-listening.jpg" width="1280" height="720" loading="lazy" alt="A timed Listen and Type exercise on Eaglish DET">
+          <p>In Listen and Type, you hear a sentence and write it down before time runs out. You can compare attempts and revisit the exercises that gave you trouble.</p>
+          <div class="work-links"><a href="https://det.eaglish.ru/" target="_blank" rel="noopener noreferrer">Explore Eaglish DET <span aria-hidden="true">↗</span></a></div>
         </div>
       </div>
     </section>
 
-    <section class="slide showcase" id="showcase" aria-label="Eaglish mobile experience">
-      <div class="light arc" aria-hidden="true"></div>
-      <div class="light flare" aria-hidden="true"></div>
-      <div class="device" data-rise>
-        <iframe title="Illustrated Eaglish vocabulary, review and reading session" loading="lazy" src="/eaglish-showcase.html" tabindex="-1"></iframe>
-      </div>
-      <a class="showcase-link" href="https://eaglish.ru/" target="_blank" rel="noopener noreferrer">eaglish.ru <span aria-hidden="true">↗</span></a>
-    </section>
-
-    <section class="slide det" id="det" aria-labelledby="det-title">
-      <div class="spread">
-        <div class="det-art" data-rise>
-          <div class="orb light" aria-hidden="true"></div>
-          <img loading="lazy" src="/images/eaglish-det.webp" alt="The mint green Eaglish DET owl waving hello." width="540" height="540">
+    <section class="slide ice" id="hockey" aria-labelledby="hockey-title">
+      <figure class="action" data-album="ice" data-order="3" data-caption="HC Admiral · Pressure is a privilege">
+        <div class="rink">
+          <img src="/images/anton-hockey-action.jpg" width="1170" height="777" loading="lazy" alt="Anton in his white number 37 jersey skating with the puck as an opponent follows.">
+          <img class="photo-repair action-repair" src="/images/anton-hockey-action-clean.jpg" width="1536" height="1024" loading="lazy" alt="" aria-hidden="true">
         </div>
-        <div class="det-text" data-rise>
-          <h2 id="det-title">Eaglish DET</h2>
-          <p>I built Eaglish DET to practise for the Duolingo English Test. It covers 13 question types, from describing a photo to typing what you hear. Students can work against the clock and get feedback on their writing and spoken answers.</p>
-          <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://det.eaglish.ru/">Explore Eaglish DET <span aria-hidden="true">↗</span></a></div>
-        </div>
+        <figcaption>
+          <span class="photo-age">16 years old</span>
+          <blockquote>Pressure is a privilege</blockquote>
+        </figcaption>
+      </figure>
+      <div class="ice-title" data-rise>
+        <h2 id="hockey-title"><span>02</span> Life on <br>the ice</h2>
+        <a href="#teams">My three teams <span aria-hidden="true">↓</span></a>
       </div>
-    </section>
-
-    <section class="slide chapter" id="hockey" aria-labelledby="hockey-title">
-      <div class="orb light" aria-hidden="true"></div>
-      <h2 id="hockey-title" class="display" data-rise><a href="#teams">Life on the ice</a></h2>
-      <a class="down" href="#teams" aria-label="Explore my hockey teams">↓</a>
     </section>
 
     <section class="slide teams" id="teams" aria-labelledby="team-title">
       <div class="sheet">
         <h2 data-rise id="team-title">14 years. Three teams.</h2>
-        <div class="photo-gallery">
+        <div class="photo-gallery" data-rail="team">
         <figure class="gallery-item" data-rise>
-          <div class="photo-slot portrait-photo childhood-photo" data-photo-slot="childhood">
+          <div class="photo-slot portrait-photo childhood-photo" data-album="ice" data-order="1" data-caption="HC Polyus · Small skates. Big dreams.">
             <img class="childhood-background" src="/images/anton-early-hockey-extended.jpg" width="1024" height="1536" loading="lazy" decoding="async" alt="" aria-hidden="true">
             <img class="childhood-original" src="/images/anton-early-hockey.jpg" width="780" height="1040" loading="lazy" decoding="async" alt="Anton, age 7, in his blue HC Polyus jersey with a captain’s letter, helmet, gloves, and skates.">
             <span class="photo-age"><strong>7</strong> years old</span>
           </div>
-          <figcaption><p class="gallery-chapter">The beginning · 2016</p><h3>HC Polyus</h3><p class="gallery-team">Vladivostok · Team captain</p><p class="gallery-quote">Small skates. Big dreams.</p></figcaption>
+          <figcaption><h3>HC Polyus</h3><p class="gallery-team">Vladivostok · Team captain</p></figcaption>
         </figure>
         <figure class="gallery-item" data-rise>
-          <div class="photo-slot portrait-photo memory-photo" data-photo-slot="memories">
+          <div class="photo-slot portrait-photo memory-photo" data-album="ice" data-order="2" data-caption="HC Admiral · If I play, I play to win">
             <div class="hockey-portrait-frame"><img src="/images/anton-hockey-portrait.jpg" width="1016" height="2200" loading="lazy" decoding="async" alt="Anton, age 16, looking up on the ice in his white HC Admiral number 37 jersey, with his helmet in hand."><img class="photo-repair portrait-repair" src="/images/anton-hockey-portrait-clean.jpg" width="1024" height="1536" loading="lazy" decoding="async" alt="" aria-hidden="true"></div>
             <span class="photo-age"><strong>16</strong> years old</span>
           </div>
-          <figcaption><p class="gallery-chapter">The next chapter</p><h3>HC Admiral</h3><p class="gallery-team">Vladivostok · Sports school</p><p class="gallery-quote">“If I play, I play to win”</p></figcaption>
+          <figcaption><h3>HC Admiral</h3><p class="gallery-team">Vladivostok · Sports school</p></figcaption>
         </figure>
         <figure class="gallery-item" data-rise>
-          <div class="photo-slot portrait-photo team-photo" data-photo-slot="team">
+          <div class="photo-slot portrait-photo team-photo" data-album="ice" data-order="4" data-caption="Kronverkskie Barsy · New team. Same drive.">
             <img src="/images/anton-itmo-hockey.jpg" width="1549" height="1800" loading="lazy" decoding="async" alt="Anton, age 17, skating in a white and blue Kronverkskie Barsy jersey during a hockey game.">
             <span class="photo-age"><strong>17</strong> years old</span>
           </div>
-          <figcaption><p class="gallery-chapter">Today</p><h3>Kronverkskie Barsy</h3><p class="gallery-team">ITMO University · Saint Petersburg</p><p class="gallery-quote">New team. Same drive.</p></figcaption>
+          <figcaption><h3>Kronverkskie Barsy</h3><p class="gallery-team">ITMO University · Saint Petersburg</p></figcaption>
         </figure>
-      </div>
+        </div>
+        <div class="rail-nav" aria-label="team navigation">
+          <button type="button" aria-label="Previous team" data-step="-1">←</button>
+          <span aria-live="polite"></span>
+          <button type="button" aria-label="Next team" data-step="1">→</button>
+        </div>
       </div>
     </section>
 
@@ -257,71 +268,65 @@
         <div data-rise>
           <p class="kicker">Independent at 17</p>
           <h2 id="move-title">Moving to<br>Saint Petersburg</h2>
-          <p>I left Vladivostok for a place at Lyceum No. 179 and the chance to skate with ITMO’s Kronverkskie Barsy. For the first time, I was living on my own.</p>
-          <p>Now I plan my days around school, training and the hours I need to code. I study maths in English and prepare for my final exams in maths and computer science.</p>
+          <p>I moved from Vladivostok to Saint Petersburg to study at Lyceum No. 179 and play for ITMO’s Kronverkskie Barsy.</p>
+          <p>Living on my own means planning every day around the rink, my code and school. Right now I’m studying maths in English and preparing for my final exams in maths and computer science.</p>
         </div>
-        <figure data-rise><img src="/images/anton-new-chapter.jpg" width="1350" height="1800" loading="lazy" decoding="async" alt="Anton with his arms open beneath a wide sky, reflected in water on an outdoor sports court."></figure>
+        <figure data-rise data-album="move" data-caption="Moving to Saint Petersburg"><img src="/images/anton-new-chapter.jpg" width="1350" height="1800" loading="lazy" decoding="async" alt="Anton with his arms open beneath a wide sky, reflected in water on an outdoor sports court."></figure>
       </div>
     </section>
 
     <section class="slide journal" id="moments" aria-labelledby="moments-title">
       <div class="sheet">
-        <h2 id="moments-title" data-rise>The moments behind the words</h2>
-        <div class="moments-grid">
-        <figure class="moment moment-action" data-rise>
-          <div class="moment-image">
-            <img src="/images/anton-hockey-action.jpg" width="1170" height="777" loading="lazy" decoding="async" alt="Anton in his white number 37 jersey skating with the puck as an opponent follows.">
-            <img class="photo-repair action-repair" src="/images/anton-hockey-action-clean.jpg" width="1536" height="1024" loading="lazy" decoding="async" alt="" aria-hidden="true">
-            <span class="photo-age moment-age"><strong>16</strong> years old</span>
-            <div class="moment-copy"><p class="moment-note">Stay strong. Keep going.</p><blockquote class="moment-quote">Pressure is<br>a privilege</blockquote></div>
-          </div>
-        </figure>
-        <figure class="moment moment-robotics" data-rise>
-          <div class="moment-image">
-            <img src="/images/anton-robotics.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Anton and another student smiling and holding small wheeled robots in a computer classroom.">
-            <span class="photo-age moment-age"><strong>17</strong> years old</span>
-            <div class="moment-copy"><p class="moment-note">Learning together</p><blockquote class="moment-quote">Nothing<br>is impossible</blockquote></div>
-          </div>
-        </figure>
-        <figure class="moment moment-study" data-rise>
-          <div class="moment-image">
-            <img src="/images/anton-studying.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="Anton, age 7, doing his homework at a lantern-lit desk.">
-            <span class="photo-age moment-age"><strong>7</strong> years old</span>
-            <div class="moment-copy"><p class="moment-note">A hardworking student since childhood</p><blockquote class="moment-quote">Practice<br>makes perfect</blockquote></div>
-          </div>
-        </figure>
-        <figure class="moment moment-training" data-rise>
-          <div class="moment-image">
-            <img src="/images/anton-training.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="Anton taking a mirror photograph in sports clothes, with a backpack.">
-            <span class="photo-age moment-age"><strong>17</strong> years old</span>
-            <div class="moment-copy"><blockquote class="moment-quote">In my mind<br>I'm always<br>the best</blockquote><p class="moment-note">Confidence, built day by day.</p></div>
-          </div>
-        </figure>
-        <figure class="moment sunset" data-rise>
-          <div class="moment-image">
-            <img src="/images/anton-sunset.jpg" width="2000" height="1500" alt="Anton in orange sunglasses during an evening run." loading="lazy">
-            <div class="moment-copy"><p class="moment-note">A run at sunset</p><blockquote class="moment-quote">One more step.</blockquote></div>
-          </div>
-        </figure>
-        <figure class="moment off-duty" data-rise>
-          <div class="moment-image">
-            <img src="/images/anton-off-duty.jpg" width="843" height="1500" alt="Anton pulling a playful face in a white hoodie." loading="lazy">
-            <div class="moment-copy"><p class="moment-note">My first rule</p><blockquote class="moment-quote">Stay positive.<br>Be yourself.</blockquote></div>
-          </div>
-        </figure>
-      </div>
+        <h2 id="moments-title" data-rise>Off the ice</h2>
+        <div class="moments-grid" data-rail="photo">
+          <figure class="moment moment-study" data-rise>
+            <div class="moment-image" data-album="journal" data-caption="Homework by lamplight · Practice makes perfect">
+              <img src="/images/anton-studying.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="Anton, age 7, doing his homework at a lantern-lit desk.">
+              <span class="photo-age">7 years old</span>
+              <blockquote>Practice makes perfect</blockquote>
+            </div>
+          </figure>
+          <figure class="moment moment-robotics" data-rise>
+            <div class="moment-image" data-album="journal" data-caption="Building robots together · Nothing is impossible">
+              <img src="/images/anton-robotics.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Anton and another student smiling and holding small wheeled robots in a computer classroom.">
+              <span class="photo-age">17 years old</span>
+              <blockquote>Nothing is impossible</blockquote>
+            </div>
+          </figure>
+          <figure class="moment sunset" data-rise>
+            <div class="moment-image" data-album="journal" data-caption="A run at sunset · One more step.">
+              <img src="/images/anton-sunset.jpg" width="2000" height="1500" alt="Anton in orange sunglasses during an evening run." loading="lazy">
+
+              <blockquote>One more step.</blockquote>
+            </div>
+          </figure>
+          <figure class="moment moment-training" data-rise>
+            <div class="moment-image" data-album="journal" data-caption="Before training · In my mind I’m always the best">
+              <img src="/images/anton-training.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="Anton taking a mirror photograph in sports clothes, with a backpack.">
+              <span class="photo-age">17 years old</span>
+              <blockquote>In my mind I’m always the best</blockquote>
+            </div>
+          </figure>
+          <figure class="moment off-duty" data-rise>
+            <div class="moment-image" data-album="journal" data-caption="My first rule · Stay positive. Be yourself.">
+              <img src="/images/anton-off-duty.jpg" width="843" height="1500" alt="Anton pulling a playful face in a white hoodie." loading="lazy">
+
+              <blockquote>Stay positive.<br>Be yourself.</blockquote>
+            </div>
+          </figure>
+        </div>
+        <div class="rail-nav" aria-label="photo navigation">
+          <button type="button" aria-label="Previous journal photo" data-step="-1">←</button>
+          <span aria-live="polite"></span>
+          <button type="button" aria-label="Next journal photo" data-step="1">→</button>
+        </div>
       </div>
     </section>
 
-    <section class="slide chapter" id="recognition" aria-labelledby="awards-title">
-      <div class="orb light" aria-hidden="true"></div>
-      <h2 id="awards-title" class="display" data-rise><a href="#achievements">Awards</a></h2>
-      <a class="down" href="#achievements" aria-label="View my awards and certificates">↓</a>
-    </section>
-
+    <div id="recognition" aria-hidden="true"></div>
     <section class="slide awards-section" id="achievements" aria-labelledby="archive-title">
       <div class="sheet">
-        <h2 data-rise id="archive-title">Awards &amp; certificates</h2>
+        <h2 class="chapter-heading" data-rise id="archive-title"><span>03</span> Awards &amp; certificates</h2>
         <div id="achievements-content" data-rise>
         <!-- ACHIEVEMENTS_START -->
         <div class="archive-intro"><p class="eyebrow">Collection in progress</p><p class="empty-note">Achievements and certificates will be added here.</p></div>
@@ -339,7 +344,19 @@
     <section class="slide contact" id="contact" aria-labelledby="contact-title">
       <div class="light" aria-hidden="true"><div class="wave"></div></div>
       <div class="sign-off">
-        <img src="/images/anton-autograph.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Anton Sheludko’s autograph" data-rise>
+        <svg class="autograph" viewBox="189 204 1186 600" role="img" aria-label="Anton Sheludko’s autograph" data-rise>
+          <defs>
+            <!-- Paper becomes fully transparent. Preserve the stroke edges and the original proportions. -->
+            <filter id="white-ink" color-interpolation-filters="sRGB">
+              <feColorMatrix type="matrix" values="0 0 0 0 1
+                                                  0 0 0 0 1
+                                                  0 0 0 0 1
+                                                  -.26 -.86 -.09 0 1.10"/>
+              <feComposite in2="SourceGraphic" operator="in"/>
+            </filter>
+          </defs>
+          <image href="/images/anton-autograph.png" width="1536" height="1024" filter="url(#white-ink)"/>
+        </svg>
         <h2 id="contact-title" data-rise>Let’s talk</h2>
         <ul class="contact-links" aria-label="Contact and social profiles" data-rise>
           <li><a href="mailto:antonsheludko37@gmail.com">
@@ -364,6 +381,10 @@
     </section>
   </main>
 
+  <dialog class="project-dialog" id="project-dialog" aria-label="Project details">
+    <form method="dialog"><button class="certificate-close" aria-label="Close project" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    <div class="case-body"></div>
+  </dialog>
   <dialog class="photo-dialog" id="photo-dialog" aria-label="Photo viewer">
     <button type="button" class="close-photo" aria-label="Close photo" autofocus>×</button>
     <div class="photo-stage"></div>

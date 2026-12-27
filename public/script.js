@@ -30,47 +30,42 @@ header.addEventListener('focusout', event => {
   if (!header.contains(event.relatedTarget)) closeMenu();
 });
 
-const slides = Array.from(document.querySelectorAll('.slide'));
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const sectionIds = { eaglish:'projects', showcase:'projects', det:'projects', teams:'hockey', move:'hockey', recognition:'achievements' };
-const layers = Array.from(document.querySelectorAll('.cover,.chapter,.about,.showcase'), slide => ({
-  slide,
-  light:slide.querySelector('.light'),
-  title:slide.querySelector('.display,.device'),
-  period:slide.querySelector('.period'),
-  credit:slide.querySelector('.byline')
-}));
+const slides = Array.from(document.querySelectorAll('main .slide'));
+const sectionIds = { teams:'hockey', move:'hockey' };
+const cover = slides[0];
+const coverLight = cover.querySelector('.light');
+const coverType = cover.querySelector('.cover-type');
+const period = cover.querySelector('.period');
+const byline = cover.querySelector('.byline');
+const portraitLight = document.querySelector('.portrait-light');
 let currentSection;
 let scrollScheduled = false;
 
 function updateNavigation() {
   scrollScheduled = false;
   const height = innerHeight;
-  const positions = slides.map(slide => slide.getBoundingClientRect());
-  let active = 'top';
-  slides.forEach((slide, i) => {
-    if (positions[i].top <= height * .47 && slide.id) active = sectionIds[slide.id] || slide.id;
-  });
+  const positions = slides.map(slide => slide.getBoundingClientRect().top);
+  const index = positions.findLastIndex(top => top <= height * .47);
+  const active = slides[index]?.id || 'top';
+  const location = sectionIds[active] || active;
   header.classList.toggle('is-scrolled', scrollY > height * .48);
-  if (active !== currentSection) {
-    currentSection = active;
+  if (location !== currentSection) {
+    currentSection = location;
     navigation.querySelectorAll('a').forEach(link => {
-      if (link.hash === '#' + active) link.setAttribute('aria-current', 'location');
+      if (link.hash === '#' + location) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
   }
-  if (reducedMotion.matches) return;
-  // The text travels ahead of its light as the next screen comes up.
-  for (const {slide, light, title, period, credit} of layers) {
-    const { top, bottom } = positions[slides.indexOf(slide)];
-    const offset = Math.max(-height, Math.min(height, top));
-    if (bottom < -height || top > height * 2) continue;
-    light.style.setProperty('--drift', -offset * .25 + 'px');
-    title?.style.setProperty('--drift', offset * .16 + 'px');
-    period?.style.setProperty('--drift', offset * .21 + 'px');
-    credit?.style.setProperty('--drift', offset * .49 + 'px');
-    slide.style.setProperty('--opacity', Math.min(1, Math.max(0, 1.33 - Math.abs(offset / height) * 2.45)));
-  }
+  if (reducedMotion.matches || scrollY > height * 2) return;
+  const distance = Math.min(height, Math.max(0, -positions[0]));
+  const t = Math.max(0, Math.min(1, (distance / height - .12) / .63));
+  cover.style.setProperty('--opacity', 1 - t * t * (3 - 2 * t));
+  coverLight.style.setProperty('--drift', distance * .13 + 'px');
+  coverType.style.setProperty('--drift', -distance * .09 + 'px');
+  period.style.setProperty('--drift', -distance * .1 + 'px');
+  byline.style.setProperty('--drift', -distance * .22 + 'px');
+  portraitLight.style.setProperty('--drift', -positions[1] * .06 + 'px');
 }
 function scheduleNavigation() {
   if (scrollScheduled) return;
@@ -84,60 +79,146 @@ window.addEventListener('load', updateNavigation);
 updateNavigation();
 document.querySelector('#current-year').textContent = new Date().getFullYear();
 
-if ('IntersectionObserver' in window) {
+// Reveal individual elements just once. The original content is visible without JS.
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const reveals = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting && entry.boundingClientRect.top > 0) entry.target.classList.add('entering');
-      if (!entry.isIntersecting) entry.target.classList.remove('entering');
+      if (!entry.isIntersecting) continue;
+      if (entry.boundingClientRect.top > 0) entry.target.classList.add('reveal');
+      reveals.unobserve(entry.target);
     }
-  }, { rootMargin:'0px 0px -14% 0px' });
-  slides.slice(1).forEach(slide => reveals.observe(slide));
+  }, { threshold:.03 });
+  document.querySelectorAll('[data-rise]').forEach(element => reveals.observe(element));
 }
 
-// Open original photographs without overlays. Keep the two restored rink corners.
+const projectDialog = document.querySelector('#project-dialog');
+const caseBody = projectDialog.querySelector('.case-body');
+if (typeof projectDialog.showModal === 'function') {
+  document.querySelectorAll('[data-project]').forEach(link => {
+    const details = document.getElementById(link.dataset.project);
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      caseBody.append(details);
+      projectDialog.setAttribute('aria-labelledby', details.querySelector('h3').id);
+      projectDialog.showModal();
+      caseBody.scrollTop = 0;
+      projectDialog.addEventListener('close', () => {
+        link.closest('.sheet').append(details);
+      }, { once:true });
+    });
+  });
+  projectDialog.addEventListener('click', event => {
+    if (event.target === projectDialog) projectDialog.close();
+  });
+}
+
+// On narrow screens each photo strip has native horizontal scrolling and buttons.
+document.querySelectorAll('[data-rail]').forEach(rail => {
+  const cards = Array.from(rail.children);
+  const controls = rail.nextElementSibling;
+  const [back, next] = controls.querySelectorAll('button');
+  const label = controls.querySelector('span');
+  let active = 0;
+  function refresh() {
+    const origin = cards[0].offsetLeft + rail.scrollLeft;
+    const offsets = cards.map(card => Math.abs(card.offsetLeft - origin));
+    active = offsets.indexOf(Math.min(...offsets));
+    back.disabled = active === 0;
+    next.disabled = active === cards.length - 1;
+    const current = (active + 1) + ' / ' + cards.length;
+    if (label.textContent !== current) label.textContent = current;
+  }
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const card = cards[active + Number(button.dataset.step)];
+    if (card) rail.scrollTo({ left:card.offsetLeft - cards[0].offsetLeft, behavior:reducedMotion.matches ? 'instant' : 'smooth' });
+  });
+  rail.addEventListener('scroll', refresh, { passive:true });
+  window.addEventListener('resize', refresh);
+  refresh();
+});
+
+// Keep the rink sequence chronological. Personal photos and the move have their own viewers.
 const photoDialog = document.querySelector('#photo-dialog');
-const photos = Array.from(document.querySelectorAll('.portrait-photo,.move figure,.moment-image'));
 const photoCaption = photoDialog.querySelector('.photo-caption');
 const photoStage = photoDialog.querySelector('.photo-stage');
+const photoControls = photoDialog.querySelector('.photo-controls');
+const albums = new Map();
+let photos = [];
 let photoIndex = 0;
-function pictureIn(frame) {
-  return frame.querySelector('img[alt]:not([alt=""])');
-}
-function displayPhoto(index) {
+
+function displayPhoto(index, direction = 0) {
   photoIndex = (index + photos.length) % photos.length;
   const frame = photos[photoIndex];
-  const image = pictureIn(frame);
-  const withRepair = frame.querySelector('.photo-repair,.childhood-original');
-  const content = withRepair ? frame.cloneNode(true) : image.cloneNode();
-  content.querySelectorAll('button,.photo-age,.moment-copy').forEach(element => element.remove());
+  const image = frame.querySelector('img[alt]:not([alt=""])');
+  // The original rink photographs use small overlays for the restored corners.
+  const source = frame.querySelector('.rink') || (frame.matches('.memory-photo,.childhood-photo') ? frame : image);
+  const content = source.cloneNode(true);
+  content.removeAttribute('data-album');
+  content.querySelectorAll('button,.photo-age').forEach(element => element.remove());
   if (content.tagName === 'IMG') content.loading = 'eager';
   content.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
-  photoStage.replaceChildren(content);
-  photoCaption.textContent = frame.querySelector('blockquote')?.innerText.replaceAll('\n', ' ') ||
-    frame.closest('.gallery-item')?.querySelector('h3')?.textContent || 'Moving to Saint Petersburg';
+  photoStage.style.setProperty('--direction', (direction * 20) + 'px');
+  if (direction && !reducedMotion.matches) {
+    const leaving = photoStage.lastElementChild;
+    leaving.setAttribute('aria-hidden', 'true');
+    const fade = leaving.animate([{ opacity:1 }, { opacity:0, translate:(-direction * 18) + 'px' }], {
+      duration:300, easing:'ease-out', fill:'forwards'
+    });
+    fade.onfinish = () => leaving.remove();
+    photoStage.append(content);
+  } else {
+    photoStage.replaceChildren(content);
+  }
+  photoControls.classList.toggle('single', photos.length === 1);
+  photoCaption.textContent = frame.dataset.caption;
+}
+function stepPhoto(direction) {
+  if (photos.length > 1) displayPhoto(photoIndex + direction, direction);
 }
 if (typeof photoDialog.showModal === 'function') {
-  photos.forEach((frame, i) => {
+  for (const frame of document.querySelectorAll('[data-album]')) {
+    const key = frame.dataset.album;
+    if (!albums.has(key)) albums.set(key, []);
+    const group = albums.get(key);
+    group.push(frame);
     const zoom = document.createElement('button');
     zoom.className = 'zoom-photo';
     zoom.type = 'button';
-    zoom.setAttribute('aria-label', 'Enlarge photo — ' + pictureIn(frame).alt);
+    zoom.setAttribute('aria-label', 'Enlarge photo — ' + frame.dataset.caption);
     zoom.setAttribute('aria-haspopup', 'dialog');
     zoom.addEventListener('click', () => {
-      displayPhoto(i);
+      photos = group;
+      displayPhoto(photos.indexOf(frame));
       photoDialog.showModal();
     });
     frame.append(zoom);
-  });
+  }
+  albums.get('ice')?.sort((a,b) => Number(a.dataset.order) - Number(b.dataset.order));
   photoDialog.querySelector('.close-photo').addEventListener('click', () => photoDialog.close());
-  photoDialog.querySelector('.photo-controls button:first-child').addEventListener('click', () => displayPhoto(photoIndex - 1));
-  photoDialog.querySelector('.photo-controls button:last-child').addEventListener('click', () => displayPhoto(photoIndex + 1));
+  photoControls.querySelector('button:first-child').addEventListener('click', () => stepPhoto(-1));
+  photoControls.querySelector('button:last-child').addEventListener('click', () => stepPhoto(1));
   photoDialog.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') displayPhoto(photoIndex - 1);
-    if (event.key === 'ArrowRight') displayPhoto(photoIndex + 1);
+    if (event.key === 'ArrowLeft') stepPhoto(-1);
+    if (event.key === 'ArrowRight') stepPhoto(1);
   });
+  let touchStart;
+  photoStage.addEventListener('touchstart', event => {
+    touchStart = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive:true });
+  photoStage.addEventListener('touchend', event => {
+    if (!touchStart || event.touches.length) return;
+    const dx = event.changedTouches[0].clientX - touchStart.clientX;
+    const dy = event.changedTouches[0].clientY - touchStart.clientY;
+    if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.6)) stepPhoto(dx < 0 ? 1 : -1);
+    touchStart = null;
+  }, { passive:true });
   photoDialog.addEventListener('close', () => photoStage.replaceChildren());
 }
+
 
 // Keep the full archive in the page for browsers without dialog support.
 const archive = document.querySelector('#achievements-content');

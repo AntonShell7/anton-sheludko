@@ -34,7 +34,7 @@ My personal website brings together the projects I build, the things I’m learn
 
 The portfolio opens with a blue light wave and a portrait, followed by a table of contents. Three chapters present my projects, hockey career, and awards. The project showcase pairs product screenshots with an illustrated mobile study session. Visitors can open photographs, move between them with the arrow keys, and explore award collections in English and their original languages.
 
-The desktop layout uses full-screen sections and native scrolling. On phones the sections flow freely, with a two-column project gallery and full-width photographs. The site supports reduced motion and keyboard navigation.
+The two projects share a single desktop screen. Each has a separate detail view. On phones, projects stack vertically and visitors can swipe through the teams and photo journal independently. Hockey photos follow the three clubs in chronological order. The site supports reduced motion and keyboard navigation.
 
 The separate owner admin supports creating, editing, publishing, and deleting achievements. Documents and previews live in private storage; only published entries are available to visitors. The gallery is rendered on the server, so its content is available before JavaScript loads.
 
