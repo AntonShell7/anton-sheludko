@@ -26,10 +26,16 @@ assert.ok(html.includes("Anton Sheludko") && html.includes("https://eaglish.ru/"
 const cover = html.match(/<section class="slide cover"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 const about = html.match(/<section class="slide about"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 assert.ok(cover && !cover.includes("Saint Petersburg"));
-assert.match(about, /anton-sunset\.jpg/);
+assert.match(about, /anton-portrait\.webp/);
+assert.doesNotMatch(about, /sunset|sunglasses/i);
 assert.match(about, /mathematics, programming and entrepreneurship/);
 assert.doesNotMatch(html, /\bprogrammer\b/i);
-assert.equal(html.match(/src="\/images\/anton-sunset\.jpg"/g)?.length, 1);
+assert.equal(html.match(/src="\/images\/anton-portrait\.webp"/g)?.length, 1);
+for (const file of ["anton-portrait.webp", "portrait-light.webp"]) {
+  const portraitAsset = await worker.fetch(new Request("https://portfolio.example.test/images/" + file), {});
+  assert.equal(portraitAsset.headers.get("content-type"), "image/webp");
+  assert.deepEqual(Buffer.from(await portraitAsset.arrayBuffer()), await readFile(new URL("../public/images/" + file, import.meta.url)));
+}
 const styles = await (await worker.fetch(new Request("https://portfolio.example.test/styles.css"), {})).text();
 assert.match(styles, /scroll-snap-type:\s*y mandatory/);
 assert.match(styles, /scroll-snap-stop:\s*always/);

@@ -64,12 +64,32 @@ ul,ol { padding:0; list-style:none; }
 @keyframes arrive { from { transform:translateY(30px); opacity:0; } }
 @keyframes hint { 0%,35%,100% { transform:translateY(-1px); } 60% { transform:translateY(4px); } }
 
-/* The portrait keeps the horizon, shoulders and glasses in the original frame. */
+/* Keep the portrait, directional shade and background light on separate layers. */
 .about .spread { width:min(100%,1420px); grid-template-columns:42fr 51fr; gap:7%; }
-.identity { width:min(100%,58svh); position:relative; isolation:isolate; justify-self:center; }
-.portrait-light { inset:-24% -32%; background:radial-gradient(ellipse 52% 54% at 45% 56%,#1437cc 0%,#12289780 49%,transparent 86%); }
-.portrait { position:relative; overflow:hidden; border-radius:12px; aspect-ratio:4/5; }
-.portrait img { height:100%; object-fit:cover; object-position:45% 50%; }
+.identity { width:min(114%,70svh); position:relative; isolation:isolate; justify-self:center; }
+.portrait-light,.photo-stage:has(.portrait)::before {
+  inset:-14% -24% -9%;
+  background:center/cover url('/images/portrait-light.webp');
+  -webkit-mask-image:radial-gradient(ellipse 49% 49% at center,#000 22%,transparent 100%);
+  mask-image:radial-gradient(ellipse 49% 49% at center,#000 22%,transparent 100%);
+  opacity:.65;
+  filter:hue-rotate(15deg);
+}
+.portrait {
+  position:relative; aspect-ratio:9/10;
+  -webkit-mask-image:radial-gradient(ellipse 50% 59% at 50% 40%,#000 57%,#000e 71%,#0004 91%,transparent);
+  mask-image:radial-gradient(ellipse 50% 59% at 50% 40%,#000 57%,#000e 71%,#0004 91%,transparent);
+}
+.identity:has(:focus-visible) { outline:2px solid var(--accent); border-radius:12px; }
+.portrait img { filter:saturate(.88) contrast(1.07) brightness(.97); }
+.portrait::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(102deg,#00030caa 11%,#03041450 34%,transparent 54%),
+    radial-gradient(ellipse 35% 42% at 54% 37%,transparent 36%,#05030a1c 64%,#01020a50 100%);
+  -webkit-mask:url('/images/anton-portrait.webp') center/contain no-repeat;
+  mask:url('/images/anton-portrait.webp') center/contain no-repeat;
+}
 .profile-label { color:var(--accent); font-size:clamp(14px,1.3vw,20px); font-weight:500; }
 .profile h2 { font-size:clamp(46px,min(5.5vw,9.5vh),108px); font-weight:635; margin:.16em 0 .4em; }
 .profile p,.move .spread p { color:#d5d4e5; line-height:1.48; letter-spacing:-.012em; font-size:clamp(16px,min(1.42vw,2.52vh),24px); text-wrap:pretty; }
@@ -210,6 +230,8 @@ ul,ol { padding:0; list-style:none; }
 .photo-dialog[open] { display:grid; grid-template-columns:100%; place-items:center; grid-template-rows:minmax(0,1fr) auto; gap:12px; padding:clamp(16px,3vh,48px) 0; }
 .photo-stage { touch-action:pan-y pinch-zoom; display:grid; place-items:center; width:100%; height:100%; container-type:size; }
 .photo-stage>img { width:100%; height:100cqh; object-fit:contain; }
+.photo-stage:has(.portrait)::before { content:""; grid-area:1/1; width:min(100cqw,100cqh); aspect-ratio:1; }
+.photo-stage .portrait { width:min(100cqw,90cqh); }
 .photo-stage .portrait-photo { width:min(100cqw,66.66cqh); }
 .photo-dialog button { display:grid; place-items:center; min-width:46px; height:46px; font-size:25px; border-radius:50%; background:#151626d9; }
 .photo-dialog button:hover { background:#393c72; }
@@ -412,8 +434,9 @@ html { scrollbar-gutter:stable; }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .portrait-photo,.move figure,.moment-image { transition:transform .65s var(--ease),box-shadow .65s; }
   .portrait-photo:hover,.move figure:hover,.moment-image:hover { transform:translateY(-4px); box-shadow:0 12px 45px #3348ef25; }
-  .portrait img,.moment-image img,.move img { transition:scale 1s var(--ease); }
-  .portrait:hover img,.moment-image:hover img,.move figure:hover img { scale:1.04; }
+  .identity .portrait,.moment-image img,.move img { transition:scale 1s var(--ease); }
+  .identity .portrait:hover { scale:1.025; }
+  .moment-image:hover img,.move figure:hover img { scale:1.04; }
 }
 @media(max-width:960px) {
   .spread,.about .spread { gap:4%; grid-template-columns:43fr 53fr; }
@@ -442,9 +465,7 @@ html { scrollbar-gutter:stable; }
   .advance svg { height:21px; }
   .spread,.about .spread,.contents .spread,.move .spread { display:flex; flex-direction:column; gap:30px; width:min(100%,520px); }
   .about .spread { gap:clamp(16px,2.3svh,28px); }
-  .identity { width:100%; }
-  .portrait { aspect-ratio:auto; height:clamp(180px,30svh,410px); }
-  .portrait img { object-position:45% 56%; }
+  .identity { width:min(100%,clamp(164px,31svh,378px)); }
   .profile h2 { font-size:clamp(36px,9vw,54px); margin:.18em 0 .3em; }
   .profile p { line-height:1.42; }
   .profile-columns { margin-top:16px; padding-top:15px; grid-template-columns:1fr 1.05fr; gap:4%; }
@@ -550,7 +571,7 @@ html { scrollbar-gutter:stable; }
   .profile-label { display:none; }
   .profile h2 { margin-top:0; }
   .profile p { line-height:1.34; }
-  .portrait { height:clamp(164px,27svh,200px); }
+  .identity { width:min(100%,clamp(148px,26svh,182px)); }
   .project-art { width:min(100%,28svh); }
   .work-copy p { margin:.3em 0; line-height:1.34; }
   .work-pair { margin-top:6px; }

@@ -191,8 +191,8 @@ function displayPhoto(index, direction = 0) {
   photoIndex = (index + photos.length) % photos.length;
   const frame = photos[photoIndex];
   const image = frame.querySelector('img[alt]:not([alt=""])');
-  // The original rink photographs use small overlays for the restored corners.
-  const source = frame.querySelector('.rink') || (frame.matches('.memory-photo,.childhood-photo') ? frame : image);
+  // Keep the portrait lighting and the restored corners of the rink photos when enlarged.
+  const source = frame.querySelector('.rink') || (frame.matches('.portrait,.memory-photo,.childhood-photo') ? frame : image);
   const content = source.cloneNode(true);
   content.removeAttribute('data-album');
   content.querySelectorAll('button,.photo-age').forEach(element => element.remove());
