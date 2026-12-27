@@ -34,7 +34,6 @@ const assetFiles = {
   "/images/ice-placeholder.svg": ["images/ice-placeholder.svg", "image/svg+xml"],
   "/images/anton-autograph.png": ["images/anton-autograph.png", "image/png", "base64"],
   "/images/anton-portrait.webp": ["images/anton-portrait.webp", "image/webp", "base64"],
-  "/images/portrait-light.webp": ["images/portrait-light.webp", "image/webp", "base64"],
   "/images/anton-off-duty.jpg": ["images/anton-off-duty.jpg", "image/jpeg", "base64"],
   "/images/anton-new-chapter.jpg": ["images/anton-new-chapter.jpg", "image/jpeg", "base64"],
   "/images/anton-early-hockey.jpg": ["images/anton-early-hockey.jpg", "image/jpeg", "base64"],

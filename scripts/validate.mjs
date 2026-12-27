@@ -25,17 +25,18 @@ assert.ok(html.includes('https://det.eaglish.ru/'));
 assert.ok(html.includes("Anton Sheludko") && html.includes("https://eaglish.ru/"));
 const cover = html.match(/<section class="slide cover"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 const about = html.match(/<section class="slide about"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-assert.ok(cover && !cover.includes("Saint Petersburg"));
+assert.ok(cover && !cover.includes("Saint Petersburg") && !cover.includes("Portfolio"));
+assert.match(cover, /href="#about">Anton <span class="surname">Sheludko/);
+assert.match(about, /Hello, I am<strong>Anton Sheludko/);
+assert.equal(about.match(/href="(?:https:|mailto:)/g)?.length, 4);
 assert.match(about, /anton-portrait\.webp/);
 assert.doesNotMatch(about, /sunset|sunglasses/i);
 assert.match(about, /mathematics, programming and entrepreneurship/);
 assert.doesNotMatch(html, /\bprogrammer\b/i);
 assert.equal(html.match(/src="\/images\/anton-portrait\.webp"/g)?.length, 1);
-for (const file of ["anton-portrait.webp", "portrait-light.webp"]) {
-  const portraitAsset = await worker.fetch(new Request("https://portfolio.example.test/images/" + file), {});
-  assert.equal(portraitAsset.headers.get("content-type"), "image/webp");
-  assert.deepEqual(Buffer.from(await portraitAsset.arrayBuffer()), await readFile(new URL("../public/images/" + file, import.meta.url)));
-}
+const portraitAsset = await worker.fetch(new Request("https://portfolio.example.test/images/anton-portrait.webp"), {});
+assert.equal(portraitAsset.headers.get("content-type"), "image/webp");
+assert.deepEqual(Buffer.from(await portraitAsset.arrayBuffer()), await readFile(new URL("../public/images/anton-portrait.webp", import.meta.url)));
 const styles = await (await worker.fetch(new Request("https://portfolio.example.test/styles.css"), {})).text();
 assert.match(styles, /scroll-snap-type:\s*y mandatory/);
 assert.match(styles, /scroll-snap-stop:\s*always/);

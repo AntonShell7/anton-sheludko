@@ -75,7 +75,7 @@ const coverLight = cover.querySelector('.light');
 const coverType = cover.querySelector('.cover-type');
 const period = cover.querySelector('.period');
 const byline = cover.querySelector('.byline');
-const portraitLight = document.querySelector('.portrait-light');
+const about = document.querySelector('#about');
 let currentSection;
 let scrollScheduled = false;
 
@@ -102,7 +102,8 @@ function updateNavigation() {
   coverType.style.setProperty('--drift', -distance * .09 + 'px');
   period.style.setProperty('--drift', -distance * .1 + 'px');
   byline.style.setProperty('--drift', -distance * .22 + 'px');
-  portraitLight.style.setProperty('--drift', -positions[1] * .06 + 'px');
+  // The portrait arrives first, followed by its title and the profile links.
+  about.style.setProperty('--entrance', Math.max(0, positions[1]) * .22 + 'px');
 }
 function scheduleNavigation() {
   if (scrollScheduled) return;
