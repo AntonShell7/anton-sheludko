@@ -84,18 +84,20 @@ ul,ol { padding:0; list-style:none; }
 .portrait-light { inset:-14% -32% -1% -35%; }
 .portrait {
   position:relative; aspect-ratio:9/10;
-  -webkit-mask-image:linear-gradient(#000 84%,transparent 100%);
-  mask-image:linear-gradient(#000 84%,transparent 100%);
+  --portrait-fade:radial-gradient(ellipse 52% 60% at 50% 40%,#000 68%,#000c 77%,transparent 98%);
+  -webkit-mask-image:var(--portrait-fade);
+  mask-image:var(--portrait-fade);
 }
 .identity .portrait { width:min(114%,59svh); margin:-8% 0 0 50%; translate:-50% 0; }
 .identity:has(:focus-visible) .portrait { outline:2px solid var(--accent); border-radius:12px; }
-.portrait img { filter:contrast(1.16) saturate(.97); }
+.portrait img { filter:contrast(1.06) brightness(.96) saturate(.95); }
+/* Keep the original facial light. Only the shirt picks up the blue backdrop. */
 .portrait::after {
   content:""; position:absolute; inset:0; pointer-events:none;
   background:
-    linear-gradient(98deg,#010211fa 30%,#010214e8 38%,#02051c96 45%,#090a3212 53%,transparent 58%),
-    linear-gradient(0deg,#000 2%,#00010ade 13%,#01062516 28%,transparent 46%),
-    radial-gradient(ellipse 36% 50% at 56% 39%,transparent 30%,#01041d0c 55%,#01031b9c 95%);
+    linear-gradient(transparent 62%,#00010a30 72%,#000108d9 86%,#000 96%),
+    radial-gradient(ellipse 30% 23% at 9% 59%,#164fff45,transparent),
+    radial-gradient(ellipse 28% 22% at 90% 56%,#4230ff38,transparent);
   -webkit-mask:url('/images/anton-portrait.webp') center/contain no-repeat;
   mask:url('/images/anton-portrait.webp') center/contain no-repeat;
 }
