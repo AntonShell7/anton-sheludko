@@ -9,6 +9,19 @@ const emptyBucket = { list: async () => ({ objects: [], truncated: false }) };
 const page = await worker.fetch(new Request("https://portfolio.example.test/"), { BUCKET: emptyBucket });
 assert.equal(page.status, 200);
 const html = await page.text();
+const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
+  assert.ok(ids.has(target), 'Missing internal destination: ' + target);
+}
+const showcase = await worker.fetch(new Request('https://portfolio.example.test/eaglish-showcase.html'), {});
+assert.equal(showcase.status, 200);
+const scene = await showcase.text();
+assert.ok(scene.includes('Eaglish') && scene.includes('/eaglish-showcase.css?v='));
+for (const [, asset] of (html + scene).matchAll(/(?:href|src)="(\/[^"?]+)(?:\?[^"]*)?"/g)) {
+  const file = await worker.fetch(new Request('https://portfolio.example.test' + asset), {});
+  assert.equal(file.status, 200, 'Missing public asset: ' + asset);
+}
+assert.ok(html.includes('https://det.eaglish.ru/'));
 assert.ok(html.includes("Anton Sheludko") && html.includes("https://eaglish.ru/"));
 assert.ok(!html.includes("Temporary local QA check") && !html.includes("[Your Full Name]"));
 assert.ok(html.includes("Achievements and certificates will be added here."));

@@ -24,6 +24,7 @@ My personal website brings together the projects I build, the things I’m learn
 
 - **About me** — programming, mathematics, independent living, and the next chapter of my education.
 - **Eaglish** — the English-learning platform I built, from a personal learning problem to a working product.
+- **[Eaglish DET](https://det.eaglish.ru/)** — timed practice and feedback across 13 Duolingo English Test question types.
 - **Life on the ice** — a chronological hockey journey through HC Polyus, HC Admiral, and ITMO University’s Kronverkskie Barsy.
 - **Photo journal** — personal moments and the words that keep me moving forward.
 - **Awards & certificates** — four animated document stacks: IT Awards, Olympiads, Hockey Awards, and Other Awards. Each opens a large scrolling gallery, with competition results first, English and original-language tabs, optional full-screen viewing, and original downloads.
@@ -31,7 +32,9 @@ My personal website brings together the projects I build, the things I’m learn
 
 ## Design & functionality
 
-A dark, minimal interface with Inter typography, handwritten accents, original photography, and my own signature. Gentle motion connects the document stacks, photographs, project, and contact links. The layout adapts to mobile and desktop, with keyboard-accessible navigation, document dialogs, and reduced-motion support.
+The portfolio opens with a blue light wave and a portrait, followed by a table of contents. Three chapters present my projects, hockey career, and awards. The project showcase pairs product screenshots with an illustrated mobile study session. Visitors can open photographs, move between them with the arrow keys, and explore award collections in English and their original languages.
+
+The desktop layout uses full-screen sections and native scrolling. On phones the sections flow freely, with a two-column project gallery and full-width photographs. The site supports reduced motion and keyboard navigation.
 
 The separate owner admin supports creating, editing, publishing, and deleting achievements. Documents and previews live in private storage; only published entries are available to visitors. The gallery is rendered on the server, so its content is available before JavaScript loads.
 

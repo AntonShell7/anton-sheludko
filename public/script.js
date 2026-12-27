@@ -25,25 +25,52 @@ document.addEventListener('keydown', event => {
     menuButton.focus();
   }
 });
-window.matchMedia('(min-width: 801px)').addEventListener('change', closeMenu);
 
-const sections = [...document.querySelectorAll('main > section[id]')];
-let currentSection = '';
+header.addEventListener('focusout', event => {
+  if (!header.contains(event.relatedTarget)) closeMenu();
+});
+
+const slides = Array.from(document.querySelectorAll('.slide'));
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const sectionIds = { eaglish:'projects', showcase:'projects', det:'projects', teams:'hockey', move:'hockey', recognition:'achievements' };
+const layers = Array.from(document.querySelectorAll('.cover,.chapter,.about,.showcase'), slide => ({
+  slide,
+  light:slide.querySelector('.light'),
+  title:slide.querySelector('.display,.device'),
+  period:slide.querySelector('.period'),
+  credit:slide.querySelector('.byline')
+}));
+let currentSection;
 let scrollScheduled = false;
+
 function updateNavigation() {
   scrollScheduled = false;
-  header.classList.toggle('is-scrolled', window.scrollY > 35);
-  let active = '';
-  sections.forEach(section => {
-    if (section.getBoundingClientRect().top <= 180) active = section.id;
+  const height = innerHeight;
+  const positions = slides.map(slide => slide.getBoundingClientRect());
+  let active = 'top';
+  slides.forEach((slide, i) => {
+    if (positions[i].top <= height * .47 && slide.id) active = sectionIds[slide.id] || slide.id;
   });
-  if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3) active = 'contact';
-  if (active === currentSection) return;
-  currentSection = active;
-  navigation.querySelectorAll('a').forEach(link => {
-    if (link.hash === '#' + active) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
+  header.classList.toggle('is-scrolled', scrollY > height * .48);
+  if (active !== currentSection) {
+    currentSection = active;
+    navigation.querySelectorAll('a').forEach(link => {
+      if (link.hash === '#' + active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  if (reducedMotion.matches) return;
+  // The text travels ahead of its light as the next screen comes up.
+  for (const {slide, light, title, period, credit} of layers) {
+    const { top, bottom } = positions[slides.indexOf(slide)];
+    const offset = Math.max(-height, Math.min(height, top));
+    if (bottom < -height || top > height * 2) continue;
+    light.style.setProperty('--drift', -offset * .25 + 'px');
+    title?.style.setProperty('--drift', offset * .16 + 'px');
+    period?.style.setProperty('--drift', offset * .21 + 'px');
+    credit?.style.setProperty('--drift', offset * .49 + 'px');
+    slide.style.setProperty('--opacity', Math.min(1, Math.max(0, 1.33 - Math.abs(offset / height) * 2.45)));
+  }
 }
 function scheduleNavigation() {
   if (scrollScheduled) return;
@@ -52,20 +79,64 @@ function scheduleNavigation() {
 }
 window.addEventListener('scroll', scheduleNavigation, { passive:true });
 window.addEventListener('resize', scheduleNavigation);
+reducedMotion.addEventListener('change', scheduleNavigation);
 window.addEventListener('load', updateNavigation);
 updateNavigation();
 document.querySelector('#current-year').textContent = new Date().getFullYear();
 
-// A slight rise on entry, without making any text invisible while waiting.
 if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
+  const reveals = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && entry.boundingClientRect.top > 0) entry.target.classList.add('entering');
+      if (!entry.isIntersecting) entry.target.classList.remove('entering');
+    }
+  }, { rootMargin:'0px 0px -14% 0px' });
+  slides.slice(1).forEach(slide => reveals.observe(slide));
+}
+
+// Open original photographs without overlays. Keep the two restored rink corners.
+const photoDialog = document.querySelector('#photo-dialog');
+const photos = Array.from(document.querySelectorAll('.portrait-photo,.move figure,.moment-image'));
+const photoCaption = photoDialog.querySelector('.photo-caption');
+const photoStage = photoDialog.querySelector('.photo-stage');
+let photoIndex = 0;
+function pictureIn(frame) {
+  return frame.querySelector('img[alt]:not([alt=""])');
+}
+function displayPhoto(index) {
+  photoIndex = (index + photos.length) % photos.length;
+  const frame = photos[photoIndex];
+  const image = pictureIn(frame);
+  const withRepair = frame.querySelector('.photo-repair,.childhood-original');
+  const content = withRepair ? frame.cloneNode(true) : image.cloneNode();
+  content.querySelectorAll('button,.photo-age,.moment-copy').forEach(element => element.remove());
+  if (content.tagName === 'IMG') content.loading = 'eager';
+  content.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+  photoStage.replaceChildren(content);
+  photoCaption.textContent = frame.querySelector('blockquote')?.innerText.replaceAll('\n', ' ') ||
+    frame.closest('.gallery-item')?.querySelector('h3')?.textContent || 'Moving to Saint Petersburg';
+}
+if (typeof photoDialog.showModal === 'function') {
+  photos.forEach((frame, i) => {
+    const zoom = document.createElement('button');
+    zoom.className = 'zoom-photo';
+    zoom.type = 'button';
+    zoom.setAttribute('aria-label', 'Enlarge photo — ' + pictureIn(frame).alt);
+    zoom.setAttribute('aria-haspopup', 'dialog');
+    zoom.addEventListener('click', () => {
+      displayPhoto(i);
+      photoDialog.showModal();
     });
-  }, { threshold:0.08 });
-  document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
+    frame.append(zoom);
+  });
+  photoDialog.querySelector('.close-photo').addEventListener('click', () => photoDialog.close());
+  photoDialog.querySelector('.photo-controls button:first-child').addEventListener('click', () => displayPhoto(photoIndex - 1));
+  photoDialog.querySelector('.photo-controls button:last-child').addEventListener('click', () => displayPhoto(photoIndex + 1));
+  photoDialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') displayPhoto(photoIndex - 1);
+    if (event.key === 'ArrowRight') displayPhoto(photoIndex + 1);
+  });
+  photoDialog.addEventListener('close', () => photoStage.replaceChildren());
 }
 
 // Keep the full archive in the page for browsers without dialog support.

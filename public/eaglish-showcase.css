@@ -1,0 +1,312 @@
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+html {
+  /* All measurements refer to a single 100 × 60 stage. */
+  font: min(1.04vw, 1.72vh)/1.15 Inter, sans-serif;
+  color: white;
+  --mint: #7fd0b4;
+}
+body {
+  margin: 0;
+  display: grid;
+  place-content: center;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+h1, h2, p { margin: 0; }
+svg { display: block; }
+.scene {
+  position: relative;
+  width: 100rem;
+  height: 60rem;
+}
+.phone {
+  position: absolute;
+  top: 5.4rem;
+  left: 64rem;
+  width: 24rem;
+  height: 49.2rem;
+  padding: .96rem;
+  border-radius: 4.9rem;
+  transform: perspective(105rem) rotateZ(11deg) rotateY(-27deg) rotateX(5deg);
+  background: #07080b;
+  box-shadow:
+    inset .1rem .04rem .2rem #f7fbff97, inset -.08rem -.07rem .12rem #fafaff92,
+    0 0 0 .11rem #08090d, -.3rem .6rem 1rem #03071069, -1rem 2rem 4rem #03000b70;
+}
+/* Separate satin steel side, polished rim, bezel and the display glass. */
+.phone::before, .phone::after, .button, .button::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+.phone::before {
+  inset: -.19rem -.17rem -.24rem -1.03rem;
+  border-radius: 5.18rem;
+  background: linear-gradient(178deg,
+    #282732, #a2a3ae 2%, #262932 5%, #07070b 8%, #8d8a95 12%, #40434b 13%,
+    #18171c 18%, #131522 42%, #464555 60%, #302e37 80%, #898da3 92%,
+    #080917 95%, #34323e 97%, #101014);
+  box-shadow: inset .07rem 0 .1rem #ededff78, -.12rem 0 .04rem #08080d;
+}
+.phone::after {
+  inset: -.12rem;
+  border-radius: 5rem;
+  background:
+    linear-gradient(#060608 0 0) padding-box,
+    linear-gradient(130deg,#d9e3ff 3%,#70788c 9%,#262533 13%,#aeb4c2 24%,#151621 38%,
+    #515865 50%,#171823 55%,#edefff 80%,#73727d 82%,#101021 98%) border-box;
+  border: .22rem solid transparent;
+  box-shadow: inset .12rem .08rem .14rem #bfc6d78f;
+}
+.button, .button::after {
+  top: 12.5rem;
+  left: -1.18rem;
+  width: .56rem;
+  height: 3.75rem;
+  border-radius: .26rem;
+  background: linear-gradient(90deg,#2c2930,#8a909b 22%,#434353 55%,#10121a);
+  box-shadow: 0 .09rem .13rem .08rem #080710;
+}
+.button::after { top: 4.7rem; left: 0; }
+.glass {
+  height: 100%;
+  position: relative;
+  border-radius: 3.98rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 63% 10%, #192621, transparent 47%), #0b0c0c;
+  box-shadow: 0 0 .1rem .06rem #999bb425;
+}
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(122deg,#fff1,transparent 35%,transparent 56%,#dbd3ff0d 62%,transparent);
+}
+.status, .brand, .nav, header, .pronunciation { display: flex; align-items: center; }
+.status {
+  height: 3rem;
+  justify-content: space-between;
+  padding: .1rem 1.8rem 0 2.2rem;
+  font-size: .88rem;
+  letter-spacing: -.03em;
+}
+.status svg { width: 3.8rem; }
+.island {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6.7rem;
+  height: 1.92rem;
+  border-radius: 2rem;
+  background: #000;
+  box-shadow: 0 .06rem .05rem #ffffff16;
+}
+.island::after {
+  content: "";
+  position: absolute;
+  right: .56rem;
+  top: .56rem;
+  width: .8rem;
+  height: .8rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 30% 20%, #44496c, #010312 40%, #14182b 80%);
+}
+.brand {
+  padding: .96rem 1.45rem;
+  gap: .49rem;
+  font-size: 1.68rem;
+  letter-spacing: -.055em;
+}
+.logo {
+  width: 2.08rem;
+  height: 2.08rem;
+  background: var(--mint);
+  mask: url("/images/eaglish-mark.png") center/contain no-repeat;
+}
+.brand svg { margin-left: auto; width: 1.45rem; }
+.dashboard { padding: 1.38rem 1.46rem; }
+small { font-size: .73rem; font-weight: 650; letter-spacing: .12em; }
+.dashboard small, .dashboard span, .progress svg, .nav svg:first-child { color: var(--mint); }
+h1 { margin-top: .42rem; font-size: 2.54rem; letter-spacing: -.07em; font-weight: 570; }
+.daily, .tiles article, .progress {
+  padding: 1rem;
+  border-radius: 1.12rem;
+  background: linear-gradient(124deg, #1d2724, #141716);
+  border: .06rem solid #ffffff1a;
+}
+.daily { margin: 1.3rem 0 .6rem; padding: 2.2rem 1rem; }
+.daily b, .progress b { font-size: 1.12rem; font-weight: 550; letter-spacing: -.04em; }
+.daily p { margin-top: .32rem; font-size: .88rem; color: #b6bbb9; }
+.ring {
+  float: right;
+  width: 5rem;
+  height: 5rem;
+  margin-top: -1.2rem;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: radial-gradient(circle closest-side, #111a16 83%, transparent 85%),
+    conic-gradient(var(--mint) 80%, #33423c 80%);
+  border-radius: 50%;
+}
+.ring b { font-size: 1.54rem; }
+.ring span { font-size: .77rem; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+.tiles article { padding: .86rem; font-weight: 500; letter-spacing: -.04em; }
+.tiles span { display: block; font-size: .84rem; margin-bottom: .88rem; }
+.progress { display: flex; align-items: center; gap: .9rem; margin-top: .66rem; }
+.progress svg { width: 9.5rem; }
+.nav {
+  position: absolute;
+  bottom: 1.4rem;
+  width: 100%;
+  padding: 1.1rem 2rem;
+  justify-content: space-between;
+  border-top: .065rem solid #ffffff1c;
+  color: #a4a8a6;
+}
+.nav svg {
+  width: 1.42rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.9;
+}
+.bar {
+  position: absolute;
+  bottom: .54rem;
+  left: 50%;
+  width: 8rem;
+  height: .26rem;
+  transform: translateX(-50%);
+  border-radius: 2rem;
+  background: #f7f8ff;
+}
+
+/* The panels meet along real hinges. Keep a single perspective for the entire strip. */
+.strip {
+  --panel: 24rem;
+  --angle: 28deg;
+  --fold: calc(var(--panel) * cos(var(--angle)));
+  position: absolute;
+  left: 11.6rem;
+  top: 18rem;
+  width: calc(3 * var(--fold));
+  height: var(--panel);
+  transform-style: preserve-3d;
+  transform: perspective(96rem) rotateZ(-5deg) rotateX(4deg);
+}
+.panel {
+  position: absolute;
+  top: 0;
+  width: var(--panel);
+  height: var(--panel);
+  padding: 1.9rem;
+  overflow: hidden;
+  box-shadow: 0 1.3rem 2.8rem -.48rem #0007;
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#fff1,transparent 12%,transparent 70%,#01042026);
+  box-shadow: inset 0 .065rem .04rem #fffc, inset .05rem 0 .06rem #fff7;
+}
+header {
+  position: relative;
+  justify-content: space-between;
+  font-weight: 590;
+  font-size: 1.31rem;
+  letter-spacing: -.04em;
+}
+header span:last-child { font-size: .98rem; letter-spacing: -.03em; }
+.vocabulary, .reading {
+  transform-origin: right center;
+  transform: rotateY(var(--angle));
+}
+.vocabulary {
+  right: calc(2 * var(--fold));
+  background: linear-gradient(142deg, #bff9e7, #76efc3 58%, #2eb58c);
+  color: #0a231d;
+}
+.vocabulary h2 {
+  margin: 2.7rem 0 .52rem -.18rem;
+  font-size: 5.65rem;
+  font-weight: 570;
+  letter-spacing: -.094em;
+  line-height: 1;
+}
+.pronunciation { gap: .55rem; font-weight: 500; font-size: 1.35rem; letter-spacing: -.03em; }
+.pronunciation svg { width: 1.62rem; }
+.pronunciation i { margin-left: .4rem; opacity: .75; font-size: 1.23rem; }
+.vocabulary p { margin-top: 1.28rem; font-size: 1.51rem; letter-spacing: -.042em; font-weight: 510; }
+.soundwave {
+  position: absolute;
+  width: 100%;
+  height: 7rem;
+  left: 0;
+  bottom: -.14rem;
+  color: #074537;
+}
+.review {
+  left: calc(var(--fold) - .035rem);
+  transform-origin: left center;
+  transform: rotateY(calc(-1 * var(--angle)));
+  background: radial-gradient(ellipse at 65% 95%,#1d3938,transparent 75%),#091615;
+}
+.review::after {
+  background: linear-gradient(90deg,#0000004a,transparent 20%,transparent 88%,#d1fff70c);
+}
+.clock {
+  width: 18.3rem;
+  height: 18.3rem;
+  position: relative;
+  margin: .87rem auto 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+.clock svg { position: absolute; width: 100%; }
+.clock small { color: #a6d9cd; margin-top: .5rem; font-size: .84rem; }
+.clock strong {
+  font-size: 6.6rem;
+  font-weight: 510;
+  letter-spacing: -.08em;
+  line-height: .96;
+  padding-right: .38rem;
+}
+.clock span { font-size: 1.45rem; color: #92dfc7; letter-spacing: -.045em; }
+.reading { right: .07rem; background: #59141d; }
+.landscape { position: absolute; inset: 0; width: 100%; height: 100%; }
+.story {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 3rem 1.7rem 1.65rem;
+  background: linear-gradient(transparent, #180919ed 62%, #140b1e);
+}
+.story small { color: #ffd2be; font-size: .85rem; }
+.story h2 { margin-top: .56rem; font-size: 2.45rem; font-weight: 570; letter-spacing: -.063em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene { animation: hover 8s ease-in-out infinite alternate; }
+  .strip { animation: breathe 8s ease-in-out infinite alternate; }
+  .soundwave { animation: sound 3s ease-in-out infinite alternate; }
+}
+@keyframes hover {
+  from { transform: translateY(.4rem) rotate(-.6deg); }
+  to { transform: translateY(-.4rem) rotate(.6deg); }
+}
+@keyframes breathe {
+  from { transform: perspective(96rem) rotateZ(-5deg) rotateX(4deg); }
+  to { transform: perspective(96rem) rotateZ(-3.2deg) rotateX(-2deg); }
+}
+@keyframes sound { to { transform: scaleY(.65); } }

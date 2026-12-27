@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <linearGradient id="spectrum" x1="185" x2="1260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#05112c" stop-opacity="0"/>
+      <stop offset=".14" stop-color="#0744e4"/>
+      <stop offset=".29" stop-color="#132f96"/>
+      <stop offset=".43" stop-color="#141543" stop-opacity=".65"/>
+      <stop offset=".58" stop-color="#215cef"/>
+      <stop offset=".73" stop-color="#0745e7"/>
+      <stop offset=".80" stop-color="#092b83"/>
+      <stop offset=".91" stop-color="#805bd0"/>
+      <stop offset="1" stop-color="#221e75" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="585" x2="1200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07184d" stop-opacity="0"/>
+      <stop offset=".31" stop-color="#548cff"/>
+      <stop offset=".56" stop-color="#0050ff"/>
+      <stop offset=".76" stop-color="#091a48" stop-opacity=".15"/>
+      <stop offset=".95" stop-color="#ffa5e1"/>
+      <stop offset="1" stop-color="#8265ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="tail"><stop stop-color="#003cff"/><stop offset="1" stop-color="#1547ea" stop-opacity="0"/></radialGradient>
+    <radialGradient id="tip"><stop stop-color="#ff9ace"/><stop offset=".48" stop-color="#dd79ff" stop-opacity=".6"/><stop offset="1" stop-color="#6054f0" stop-opacity="0"/></radialGradient>
+    <filter id="haze" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="51"/></filter>
+    <filter id="focus" x="-25%" y="-60%" width="150%" height="220%"><feGaussianBlur stdDeviation="21"/></filter>
+    <filter id="edge" x="-20%" y="-80%" width="150%" height="260%"><feGaussianBlur stdDeviation="12"/></filter>
+    <path id="sweep" d="M142 549C338 586 531 492 689 432C782 396 864 312 973 304C1087 295 1185 330 1224 386Q1263 455 1170 490C1050 522 1006 335 789 432C656 490 579 615 400 614Q210 616 142 549Z"/>
+  </defs>
+  <use href="#sweep" fill="url(#spectrum)" filter="url(#haze)" opacity=".73"/>
+  <use href="#sweep" fill="url(#spectrum)" filter="url(#focus)"/>
+  <g filter="url(#focus)">
+    <ellipse cx="371" cy="561" rx="202" ry="62" fill="url(#tail)" opacity=".87" transform="rotate(-8 371 561)"/>
+    <path fill="url(#rim)" d="M574 477C778 428 845 307 981 303Q1131 294 1203 385C1134 342 1069 340 996 356C868 381 768 465 574 477"/>
+    <ellipse cx="1157" cy="372" rx="91" ry="47" fill="url(#tip)" transform="rotate(32 1157 372)" opacity=".69"/>
+  </g>
+  <path filter="url(#edge)" d="M735 414Q934 254 1096 322Q922 300 735 414" fill="url(#rim)" opacity=".55"/>
+</svg>

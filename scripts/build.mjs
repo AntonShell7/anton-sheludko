@@ -5,6 +5,15 @@ const assetFiles = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/styles.css": ["styles.css", "text/css; charset=utf-8"],
   "/script.js": ["script.js", "text/javascript; charset=utf-8"],
+  "/eaglish-showcase.html": ["eaglish-showcase.html", "text/html; charset=utf-8"],
+  "/eaglish-showcase.css": ["eaglish-showcase.css", "text/css; charset=utf-8"],
+  "/images/light-wave.svg": ["images/light-wave.svg", "image/svg+xml"],
+  "/images/eaglish-mark.png": ["images/eaglish-mark.png", "image/png", "base64"],
+  "/images/eaglish-det.webp": ["images/eaglish-det.webp", "image/webp", "base64"],
+  "/images/eaglish-det-home.jpg": ["images/eaglish-det-home.jpg", "image/jpeg", "base64"],
+  "/images/eaglish-det-listening.jpg": ["images/eaglish-det-listening.jpg", "image/jpeg", "base64"],
+  "/images/eaglish-det-writing.jpg": ["images/eaglish-det-writing.jpg", "image/jpeg", "base64"],
+  "/images/eaglish-repetition.jpg": ["images/eaglish-repetition.jpg", "image/jpeg", "base64"],
   "/favicon.svg": ["favicon.svg", "image/svg+xml"],
   "/favicon.ico": ["favicon.ico", "image/x-icon", "base64"],
   "/favicon-16.png": ["favicon-16.png", "image/png", "base64"],
@@ -48,8 +57,8 @@ for (const [route, [file, type, encoding = "utf8"]] of Object.entries(assetFiles
   assets[route] = { body: contents.toString(encoding), type, encoding };
 }
 // Fingerprint icons too: browsers often keep tab icons independently of page caching.
-for (const route of ["/", "/admin"]) {
-  assets[route].body = assets[route].body.replace(/(href|src)="(\/[^"?]+\.(?:css|js|svg|png|ico|webmanifest))"/g, (match, attribute, path) => {
+for (const route of ["/eaglish-showcase.html", "/", "/admin"]) {
+  assets[route].body = assets[route].body.replace(/(href|src)="(\/[^"?]+\.(?:html|css|js|svg|png|ico|webmanifest))"/g, (match, attribute, path) => {
     if (!assets[path]) return match;
     const revision = createHash("sha256").update(assets[path].body).digest("hex").slice(0, 12);
     return `${attribute}="${path}?v=${revision}"`;
