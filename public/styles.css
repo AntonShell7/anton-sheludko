@@ -64,26 +64,12 @@ ul,ol { padding:0; list-style:none; }
 @keyframes arrive { from { transform:translateY(30px); opacity:0; } }
 @keyframes hint { 0%,35%,100% { transform:translateY(-1px); } 60% { transform:translateY(4px); } }
 
-/* Use the same portrait proportions above the text and beside it. */
+/* The portrait keeps the horizon, shoulders and glasses in the original frame. */
 .about .spread { width:min(100%,1420px); grid-template-columns:42fr 51fr; gap:7%; }
-.identity { width:min(118%,78svh); position:relative; isolation:isolate; justify-self:center; }
-.portrait-light {
-  inset:-12% -14% -6%;
-  background:
-    radial-gradient(ellipse 34% 45% at 47% 47%,#234fff 16%,#113fedb0 52%,#1024aa44 76%,transparent),
-    radial-gradient(ellipse 24% 31% at 64% 38%,#773deda6,transparent);
-}
-.portrait { position:relative; aspect-ratio:1100/1060; }
-.portrait-frame {
-  position:absolute; inset:0; overflow:hidden;
-  mask-image:radial-gradient(ellipse 51% 54% at 51% 42%,#000 58%,#000e 69%,#0008 81%,#0002 93%,transparent);
-}
-/* Frame the region from (400,440) to (1500,1500) without altering the photo. */
-.portrait img {
-  position:absolute; width:calc(100% * 2000 / 1100); max-width:none;
-  left:calc(-100% * 400 / 1100); top:calc(-100% * 440 / 1060);
-  clip-path:url(#runner-outline); transform-origin:48% 60%;
-}
+.identity { width:min(100%,58svh); position:relative; isolation:isolate; justify-self:center; }
+.portrait-light { inset:-24% -32%; background:radial-gradient(ellipse 52% 54% at 45% 56%,#1437cc 0%,#12289780 49%,transparent 86%); }
+.portrait { position:relative; overflow:hidden; border-radius:12px; aspect-ratio:4/5; }
+.portrait img { height:100%; object-fit:cover; object-position:45% 50%; }
 .profile-label { color:var(--accent); font-size:clamp(14px,1.3vw,20px); font-weight:500; }
 .profile h2 { font-size:clamp(46px,min(5.5vw,9.5vh),108px); font-weight:635; margin:.16em 0 .4em; }
 .profile p,.move .spread p { color:#d5d4e5; line-height:1.48; letter-spacing:-.012em; font-size:clamp(16px,min(1.42vw,2.52vh),24px); text-wrap:pretty; }
@@ -456,7 +442,9 @@ html { scrollbar-gutter:stable; }
   .advance svg { height:21px; }
   .spread,.about .spread,.contents .spread,.move .spread { display:flex; flex-direction:column; gap:30px; width:min(100%,520px); }
   .about .spread { gap:clamp(16px,2.3svh,28px); }
-  .identity { width:min(100%,clamp(187px,31.13svh,425px)); }
+  .identity { width:100%; }
+  .portrait { aspect-ratio:auto; height:clamp(180px,30svh,410px); }
+  .portrait img { object-position:45% 56%; }
   .profile h2 { font-size:clamp(36px,9vw,54px); margin:.18em 0 .3em; }
   .profile p { line-height:1.42; }
   .profile-columns { margin-top:16px; padding-top:15px; grid-template-columns:1fr 1.05fr; gap:4%; }
@@ -562,7 +550,7 @@ html { scrollbar-gutter:stable; }
   .profile-label { display:none; }
   .profile h2 { margin-top:0; }
   .profile p { line-height:1.34; }
-  .identity { width:clamp(170px,28svh,208px); }
+  .portrait { height:clamp(164px,27svh,200px); }
   .project-art { width:min(100%,28svh); }
   .work-copy p { margin:.3em 0; line-height:1.34; }
   .work-pair { margin-top:6px; }
