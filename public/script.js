@@ -32,6 +32,43 @@ header.addEventListener('focusout', event => {
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const slides = Array.from(document.querySelectorAll('main .slide'));
+// A single arrow press should also turn the page on browsers that scroll it
+// by just a few pixels. Leave tall slides, controls and dialogs to the browser.
+document.addEventListener('keydown', event => {
+  const direction = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
+  if (!direction || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (reducedMotion.matches || event.target !== document.body || document.querySelector('dialog[open]')) return;
+  const index = slides.findIndex(slide => {
+    const rect = slide.getBoundingClientRect();
+    return Math.abs(direction > 0 ? rect.bottom - innerHeight : rect.top) < 3;
+  });
+  if (index < 0 || !slides[index + direction]) return;
+  event.preventDefault();
+  slides[index + direction].scrollIntoView({ block:direction > 0 ? 'start' : 'end', behavior:'smooth' });
+});
+
+// Native scroll snap handles wheels, trackpads and touch. A viewport resize can
+// interrupt it. Only correct a seam between two slides, never a long slide.
+let settleTimer;
+function settleAfterResize() {
+  clearTimeout(settleTimer);
+  const y = scrollY;
+  settleTimer = setTimeout(() => {
+    if (reducedMotion.matches || window.visualViewport?.scale > 1 || document.querySelector('dialog[open]')) return;
+    if (scrollY !== y) return settleAfterResize();
+    const height = document.documentElement.clientHeight;
+    for (const slide of slides) {
+      const top = slide.getBoundingClientRect().top;
+      if (top > 1 && top < height - 1) {
+        window.scrollBy({top:top < height / 2 ? top : top - height, behavior:'smooth'});
+        break;
+      }
+    }
+  }, 180);
+}
+window.addEventListener('resize', settleAfterResize);
+document.addEventListener('scrollend', settleAfterResize);
+
 const sectionIds = { teams:'hockey', move:'hockey' };
 const cover = slides[0];
 const coverLight = cover.querySelector('.light');

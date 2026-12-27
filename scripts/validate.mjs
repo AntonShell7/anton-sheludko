@@ -23,6 +23,16 @@ for (const [, asset] of (html + scene).matchAll(/(?:href|src)="(\/[^"?]+)(?:\?[^
 }
 assert.ok(html.includes('https://det.eaglish.ru/'));
 assert.ok(html.includes("Anton Sheludko") && html.includes("https://eaglish.ru/"));
+const cover = html.match(/<section class="slide cover"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+const about = html.match(/<section class="slide about"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+assert.ok(cover && !cover.includes("Saint Petersburg"));
+assert.match(about, /anton-sunset\.jpg/);
+assert.match(about, /mathematics, programming and entrepreneurship/);
+assert.doesNotMatch(html, /\bprogrammer\b/i);
+assert.equal(html.match(/src="\/images\/anton-sunset\.jpg"/g)?.length, 1);
+const styles = await (await worker.fetch(new Request("https://portfolio.example.test/styles.css"), {})).text();
+assert.match(styles, /scroll-snap-type:\s*y mandatory/);
+assert.match(styles, /scroll-snap-stop:\s*always/);
 assert.ok(!html.includes("Temporary local QA check") && !html.includes("[Your Full Name]"));
 assert.ok(html.includes("Achievements and certificates will be added here."));
 assert.ok(!html.includes('href="/admin"'), "The public page must not link to the admin panel");

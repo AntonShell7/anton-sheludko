@@ -1,12 +1,12 @@
 <p align="center">
   <a href="https://anton-sheludko.vercel.app">
-    <img src="public/images/anton-social-cover.jpg" alt="Anton Sheludko — white handwritten signature on a dark background" width="900">
+    <img src="public/images/anton-social-cover.jpg" alt="Anton Sheludko — white handwritten signature above a blue light wave" width="900">
   </a>
 </p>
 
 <h1 align="center">Anton Sheludko · Official Website</h1>
 
-<p align="center">Student. Programmer. Hockey player.</p>
+<p align="center">Student and hockey player interested in mathematics, programming and entrepreneurship.</p>
 
 <p align="center">
   <a href="https://anton-sheludko.vercel.app"><strong>Visit the website ↗</strong></a>
@@ -22,7 +22,7 @@ My personal website brings together the projects I build, the things I’m learn
 
 ## Inside the portfolio
 
-- **About me** — programming, mathematics, independent living, and the next chapter of my education.
+- **About me** — mathematics, programming, entrepreneurship, and my last year at school.
 - **Eaglish** — the English-learning platform I built, from a personal learning problem to a working product.
 - **[Eaglish DET](https://det.eaglish.ru/)** — timed practice and feedback across 13 Duolingo English Test question types.
 - **Life on the ice** — a chronological hockey journey through HC Polyus, HC Admiral, and ITMO University’s Kronverkskie Barsy.
@@ -34,7 +34,7 @@ My personal website brings together the projects I build, the things I’m learn
 
 The portfolio opens with a blue light wave and a portrait, followed by a table of contents. Three chapters present my projects, hockey career, and awards. The project showcase pairs product screenshots with an illustrated mobile study session. Visitors can open photographs, move between them with the arrow keys, and explore award collections in English and their original languages.
 
-The two projects share a single desktop screen. Each has a separate detail view. On phones, projects stack vertically and visitors can swipe through the teams and photo journal independently. Hockey photos follow the three clubs in chronological order. The site supports reduced motion and keyboard navigation.
+Scrolling settles on each slide, with room to read longer sections on smaller screens. The two projects share a single desktop screen. Each has a separate detail view. On phones, projects stack vertically and visitors can swipe through the teams and photo journal independently. Hockey photos follow the three clubs in chronological order. The site supports reduced motion and keyboard navigation.
 
 The separate owner admin supports creating, editing, publishing, and deleting achievements. Documents and previews live in private storage; only published entries are available to visitors. The gallery is rendered on the server, so its content is available before JavaScript loads.
 
